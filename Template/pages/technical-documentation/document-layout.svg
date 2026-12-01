@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+  <rect width="320" height="180" rx="5" fill="#f7f7f7"/>
+  <g fill="#fff" stroke="#4d4e53">
+    <rect x="15" y="15" width="290" height="35"/>
+    <rect x="15" y="60" width="290" height="60"/>
+    <rect x="15" y="130" width="290" height="35"/>
+  </g>
+  <g fill="#4d4e53" font-family="Arial, sans-serif" font-size="16" text-anchor="middle">
+    <text x="160" y="38">Header</text>
+    <text x="160" y="96">Main content</text>
+    <text x="160" y="153">Footer</text>
+  </g>
+</svg>

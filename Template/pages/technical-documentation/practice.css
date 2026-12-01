@@ -1,0 +1,25 @@
+/* The complete-page preview shares the guide's font and colors. */
+body {
+  margin: 15px;
+  color: #4d4e53;
+  background: #ffffff;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 0.96em;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  color: black;
+  font-size: 1.8em;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 15px;
+}
+
+a:focus-visible {
+  outline: 2px solid #4d4e53;
+  outline-offset: 3px;
+}

@@ -1,332 +1,597 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSS Transform</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f4f4f4;
-    }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Explore rotation, translation, scaling, and skew. All original blue-to-red hover effects and transform values are preserved."
+        />
+        <title>Transform | CSS Effects &amp; Interaction Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/interaction-demos.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Effects &amp; Interaction</p>
+                <h1>Transform</h1>
+                <p class="sheet-intro">
+                    Explore rotation, translation, scaling, and skew. All original blue-to-red hover effects and
+                    transform values are preserved.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#rotation">Rotation</a>
+                <a href="#translation">Translation</a>
+                <a href="#scale">Scale</a>
+                <a href="#skew">Skew</a>
+                <a href="#origin">Transform origin</a>
+                <a href="#order">Function order</a>
+                <a href="#notes">Usage notes</a>
+            </nav>
+            <section id="rotation" class="reference-section" aria-labelledby="rotation-title">
+                <div class="section-heading">
+                    <h2 id="rotation-title">Rotation</h2>
+                    <p>
+                        Hover the original blue boxes to rotate them. The final Z-axis example exposes a rule already
+                        present in the original stylesheet.
+                    </p>
+                </div>
+                <div class="transform-original">
+                    <div class="transform-gallery">
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: rotate(45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box transformations" data-original-transform="0">Rotate</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotate(45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: rotate(-45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box rotate-left" data-original-transform="1">Rotate Left</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotate(-45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: rotateX(45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box rotateX" data-original-transform="2">Rotate X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotateX(45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: rotateY(45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box rotateY" data-original-transform="3">Rotate Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotateY(45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: rotate3d(1, 1, 1, 45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box rotate3d" data-original-transform="4">Rotate 3D</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotate3d(1, 1, 1, 45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div class="transform-stage" tabindex="0" role="region" aria-label="Rotate Z preview">
+                                <div class="transform-canvas">
+                                    <div class="box rotateZ" data-added-transform="rotate-z">Rotate Z</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: rotateZ(90deg);</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .container{
-        margin: 20px;
-    }
+            <section id="translation" class="reference-section" aria-labelledby="translation-title">
+                <div class="section-heading">
+                    <h2 id="translation-title">Translation</h2>
+                    <p>
+                        Hover to move a box along the X and Y axes. Each stage reserves room for the original travel
+                        distances.
+                    </p>
+                </div>
+                <div class="transform-original">
+                    <div class="transform-gallery">
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translate(50px, 50px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translate" data-original-transform="5">Translate</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translate(50px, 50px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translate(-50px, 50px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translate1" data-original-transform="6">Translate</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translate(-50px, 50px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translate(50px, -50px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translate2" data-original-transform="7">Translate</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translate(50px, -50px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translate(-50px, -50px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translate3" data-original-transform="8">Translate</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translate(-50px, -50px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translateX(100px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translateX" data-original-transform="9">Translate X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translateX(100px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translateX(-100px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translateX1" data-original-transform="10">Translate X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translateX(-100px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translateY(100px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translateY" data-original-transform="11">Translate Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translateY(100px);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: translateY(-100px); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box translateY1" data-original-transform="12">Translate Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: translateY(-100px);</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .category {
-        margin: 0 20px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        padding: 20px;
-        border: 2px solid black;
-    }
+            <section id="scale" class="reference-section" aria-labelledby="scale-title">
+                <div class="section-heading">
+                    <h2 id="scale-title">Scale</h2>
+                    <p>Positive factors resize a box. Negative factors also reflect it along the affected axes.</p>
+                </div>
+                <div class="transform-original">
+                    <div class="transform-gallery">
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scale(0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scale" data-original-transform="13">Scale</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scale(0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scale(-0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scale1" data-original-transform="14">Scale</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scale(-0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scale(1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scale2" data-original-transform="15">Scale</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scale(1.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scale(-1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scale3" data-original-transform="16">Scale</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scale(-1.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleX(0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleX" data-original-transform="17">Scale X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleX(0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleX(-0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleX1" data-original-transform="18">Scale X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleX(-0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleX(1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleX2" data-original-transform="19">Scale X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleX(1.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleX(-1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleX3" data-original-transform="20">Scale X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleX(-1.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleY(0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleY" data-original-transform="21">Scale Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleY(0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleY(-0.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleY1" data-original-transform="22">Scale Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleY(-0.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleY(1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleY2" data-original-transform="23">Scale Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleY(1.5);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: scaleY(-1.5); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box scaleY3" data-original-transform="24">Scale Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: scaleY(-1.5);</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .category-title {
-        font-size: 24px;
-        margin-bottom: 10px;
-        text-align: center;
-        padding-bottom: 20px;
-        border-bottom: 2px solid black;
-    }
+            <section id="skew" class="reference-section" aria-labelledby="skew-title">
+                <div class="section-heading">
+                    <h2 id="skew-title">Skew</h2>
+                    <p>Hover to shear each original box along one or both axes.</p>
+                </div>
+                <div class="transform-original">
+                    <div class="transform-gallery">
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skew(30deg, 20deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skew" data-original-transform="25">Skew</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skew(30deg, 20deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skew(-30deg, -20deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skew1" data-original-transform="26">Skew</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skew(-30deg, -20deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skewX(45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skewX" data-original-transform="27">Skew X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skewX(45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skewX(-45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skewX1" data-original-transform="28">Skew X</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skewX(-45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skewY(45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skewY" data-original-transform="29">Skew Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skewY(45deg);</div>
+                        </div>
+                        <div class="transform-item">
+                            <div
+                                class="transform-stage"
+                                tabindex="0"
+                                role="region"
+                                aria-label="transform: skewY(-45deg); preview"
+                            >
+                                <div class="transform-canvas">
+                                    <div class="box skewY1" data-original-transform="30">Skew Y</div>
+                                </div>
+                            </div>
+                            <div class="code">transform: skewY(-45deg);</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .column {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        gap: 20px;
-    }
+            <section id="origin" class="reference-section" aria-labelledby="origin-title">
+                <div class="section-heading">
+                    <h2 id="origin-title">Transform Origin</h2>
+                    <p>
+                        The origin sets the pivot point. These additional static examples use the same angle with
+                        different pivots.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.center-origin {
+    transform: rotate(30deg);
+    transform-origin: center;
+}
+.corner-origin {
+    transform: rotate(30deg);
+    transform-origin: top left;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p class="demo-caption">Center origin</p>
+                            <div class="origin-stage"><div class="origin-shape origin-center">Center</div></div>
+                            <p class="demo-caption">Top-left origin</p>
+                            <div class="origin-stage"><div class="origin-shape origin-corner">Corner</div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .box {
-        width: 100px;
-        height: 100px;
-        background-color: #007bff;
-        color: white;
-        font-size: 17px;
-        margin-bottom: 10px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 5px;
-        transition: transform 0.3s ease-in-out;
-    }
+            <section id="order" class="reference-section" aria-labelledby="order-title">
+                <div class="section-heading">
+                    <h2 id="order-title">Transform Function Order</h2>
+                    <p>Transform functions are composed from right to left. Swapping their order changes the result.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.order-first {
+    transform: translateX(40px) rotate(30deg);
+}
+.order-second {
+    transform: rotate(30deg) translateX(40px);
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p class="demo-caption">translateX(40px) rotate(30deg)</p>
+                            <div class="order-stage"><div class="order-shape order-first">A</div></div>
+                            <p class="demo-caption">rotate(30deg) translateX(40px)</p>
+                            <div class="order-stage"><div class="order-shape order-second">B</div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .group{
-        display: flex;
-        flex-direction: column;    
-        justify-content: center;
-        align-items: center;
-        width: 200px;
-    }
-
-    .code {
-        font-size: 12px;
-        text-align: center;
-        margin-top: 5px;    
-    }
-
-    .box:hover {
-        transform: rotate(45deg);
-        background-color: red;
-    }
-
-    /* rotate */
-    .rotate-left:hover {
-        transform: rotate(-45deg);
-    }
-    .rotateX:hover {
-        transform: rotateX(45deg);
-    }
-    .rotateY:hover {
-        transform: rotateY(45deg);
-    }
-    .rotateZ:hover {
-        transform: rotateZ(90deg);
-    }
-    .rotate3d:hover {
-        transform: rotate3d(1, 1, 1, 45deg);
-    }
-
-    /* translate */
-    .translate:hover {
-        transform: translate(50px, 50px);
-    }
-    .translate1:hover {
-        transform: translate(-50px, 50px);
-    }
-    .translate2:hover {
-        transform: translate(50px, -50px);
-    }
-    .translate3:hover {
-        transform: translate(-50px, -50px);
-    }
-    .translateX:hover {
-        transform: translateX(100px);
-    }
-    .translateX1:hover {
-        transform: translateX(-100px);
-    }
-    .translateY:hover {
-        transform: translateY(100px);
-    }
-    .translateY1:hover {
-        transform: translateY(-100px);
-    }
-
-    /* scale */
-    .scale:hover {
-        transform: scale(0.5);
-    }
-    .scale1:hover {
-        transform: scale(-0.5);
-    }
-    .scale2:hover {
-        transform: scale(1.5);
-    }
-    .scale3:hover {
-        transform: scale(-1.5);
-    }
-    .scaleX:hover {
-        transform: scaleX(0.5);
-    }
-    .scaleX1:hover {
-        transform: scaleX(-0.5);
-    }
-    .scaleX2:hover {
-        transform: scaleX(1.5);
-    }
-    .scaleX3:hover {
-        transform: scaleX(-1.5);
-    }
-    .scaleY:hover {
-        transform: scaleY(0.5);
-    }
-    .scaleY1:hover {
-        transform: scaleY(-0.5);
-    }
-    .scaleY2:hover {
-        transform: scaleY(1.5);
-    }
-    .scaleY3:hover {
-        transform: scaleY(-1.5);
-    }
-
-    /* skew */
-    .skew:hover {
-        transform: skew(30deg, 20deg);
-    }
-    .skew1:hover {
-        transform: skew(-30deg, -20deg);
-    }
-    .skewX:hover {
-        transform: skewX(45deg);
-    }
-    .skewX1:hover {
-        transform: skewX(-45deg);
-    }
-    .skewY:hover {
-        transform: skewY(45deg);
-    }
-    .skewY1:hover {
-        transform: skewY(-45deg);
-    }
-
-</style>
-</head>
-<body>
-
-<div class="container">
-    <div class="category">
-        <div class="category-title">Rotation</div>
-        <div class="column">
-            <div class="group">
-                <div class="box transformations">Rotate</div>
-                <div class="code">transform: rotate(45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box rotate-left">Rotate Left</div>
-                <div class="code">transform: rotate(-45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box rotateX">Rotate X</div>
-                <div class="code">transform: rotateX(45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box rotateY">Rotate Y</div>
-                <div class="code">transform: rotateY(45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box rotate3d">Rotate 3D</div>
-                <div class="code">transform: rotate3d(1, 1, 1, 45deg);</div>
-            </div>
-        </div>
-    </div>    
-
-    <div class="category">
-        <div class="category-title">Translation</div>
-        <div class="column">
-            <div class="group">
-                <div class="box translate">Translate</div>
-                <div class="code">transform: translate(50px, 50px);</div>
-            </div>
-            <div class="group">
-                <div class="box translate1">Translate</div>
-                <div class="code">transform: translate(-50px, 50px);</div>
-            </div>
-            <div class="group">
-                <div class="box translate2">Translate</div>
-                <div class="code">transform: translate(50px, -50px);</div>
-            </div>
-            <div class="group">
-                <div class="box translate3">Translate</div>
-                <div class="code">transform: translate(-50px, -50px);</div>
-            </div>
-            <div class="group">
-                <div class="box translateX">Translate X</div>
-                <div class="code">transform: translateX(100px);</div>
-            </div>
-            <div class="group">
-                <div class="box translateX1">Translate X</div>
-                <div class="code">transform: translateX(-100px);</div>
-            </div>
-            <div class="group">
-                <div class="box translateY">Translate Y</div>
-                <div class="code">transform: translateY(100px);</div>
-            </div>
-            <div class="group">
-                <div class="box translateY1">Translate Y</div>
-                <div class="code">transform: translateY(-100px);</div>
-            </div>
-        </div>
-    </div>
-    
-
-    <div class="category">
-        <div class="category-title">Scale</div>
-        <div class="column">
-            <div class="group">
-                <div class="box scale">Scale</div>
-                <div class="code">transform: scale(0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scale1">Scale</div>
-                <div class="code">transform: scale(-0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scale2">Scale</div>
-                <div class="code">transform: scale(1.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scale3">Scale</div>
-                <div class="code">transform: scale(-1.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleX">Scale X</div>
-                <div class="code">transform: scaleX(0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleX1">Scale X</div>
-                <div class="code">transform: scaleX(-0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleX2">Scale X</div>
-                <div class="code">transform: scaleX(1.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleX3">Scale X</div>
-                <div class="code">transform: scaleX(-1.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleY">Scale Y</div>
-                <div class="code">transform: scaleY(0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleY1">Scale Y</div>
-                <div class="code">transform: scaleY(-0.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleY2">Scale Y</div>
-                <div class="code">transform: scaleY(1.5);</div>
-            </div>
-            <div class="group">
-                <div class="box scaleY3">Scale Y</div>
-                <div class="code">transform: scaleY(-1.5);</div>
-            </div>
-        </div>
-    </div>    
-
-    <div class="category">
-        <div class="category-title">Skew</div>
-        <div class="column">
-            <div class="group">
-                <div class="box skew">Skew</div>
-                <div class="code">transform: skew(30deg, 20deg);</div>
-            </div>
-            <div class="group">
-                <div class="box skew1">Skew</div>
-                <div class="code">transform: skew(-30deg, -20deg);</div>
-            </div>
-            <div class="group">
-                <div class="box skewX">Skew X</div>
-                <div class="code">transform: skewX(45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box skewX1">Skew X</div>
-                <div class="code">transform: skewX(-45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box skewY">Skew Y</div>
-                <div class="code">transform: skewY(45deg);</div>
-            </div>
-            <div class="group">
-                <div class="box skewY1">Skew Y</div>
-                <div class="code">transform: skewY(-45deg);</div>
-            </div>
-        </div>
-    </div>
-    
-</div>
-</body>
+            <section id="notes" class="reference-section" aria-labelledby="notes-title">
+                <div class="section-heading">
+                    <h2 id="notes-title">Usage Notes</h2>
+                    <p>The demo layout provides more space while keeping the original hover effects.</p>
+                </div>
+                <ul class="interaction-list">
+                    <li>
+                        Transforms change the rendered position or shape without reflowing neighboring content into the
+                        original space.
+                    </li>
+                    <li>
+                        The original <code>transform 0.3s ease-in-out</code> transition and instant red hover color are
+                        preserved. A new transform declaration replaces the previous transform list.
+                    </li>
+                    <li>
+                        Angles can use <code>deg</code>, <code>rad</code>, or <code>turn</code>. Translation accepts
+                        lengths; percentages are relative to the transform reference box.
+                    </li>
+                    <li>
+                        The original X/Y/3D rotations remain without an added perspective. Perspective changes the
+                        visual depth of a 3D scene.
+                    </li>
+                    <li>
+                        On narrow screens, scroll within a demo stage for its full travel area. The original hover
+                        targets remain the boxes themselves.
+                    </li>
+                </ul>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    References:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform"
+                        >MDN transform</a
+                    >
+                    and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-origin"
+                        >transform-origin</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

@@ -1,101 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Margin vs Padding</title>
-<style>
-  body{
-    overflow: hidden;
-  }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Understand the box model, try spacing controls, and compare common sizing patterns."
+        />
+        <title>Margin &amp; Padding | CSS Layout Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Layout</p>
+                <h1>Margin &amp; Padding</h1>
+                <p class="sheet-intro">
+                    Understand the box model, try spacing controls, and compare common sizing patterns.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#box-model">Box model</a>
+                <a href="#shorthand">Shorthand</a>
+                <a href="#box-sizing">Box sizing</a>
+                <a href="#centering">Centering & margins</a>
+            </nav>
+            <section id="box-model" class="reference-section" aria-labelledby="box-model-title">
+                <div class="section-heading">
+                    <h2 id="box-model-title">Explore the Box Model</h2>
+                    <p>Adjust outer and inner spacing while the border and content remain visible.</p>
+                </div>
+                <div class="spacing-controls">
+                    <div>
+                        <label for="margin-range"
+                            >Margin <output for="margin-range" data-margin-value>24px</output></label
+                        ><input id="margin-range" type="range" min="0" max="40" step="4" value="24" />
+                    </div>
+                    <div>
+                        <label for="padding-range"
+                            >Padding <output for="padding-range" data-padding-value>24px</output></label
+                        ><input id="padding-range" type="range" min="0" max="40" step="4" value="24" />
+                    </div>
+                    <button class="secondary-button" type="button" data-spacing-reset>Reset spacing</button>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code data-spacing-code>.demo-box {
+    margin: 24px;
+    padding: 24px;
+    border: 2px solid #0056b3;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p class="demo-caption">Gray: margin area · Blue: padding area · White: content</p>
+                            <div class="box-model-stage" data-spacing-stage>
+                                <div class="box-model-box demo-box"><div class="box-model-content">Content</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    Margin is outside the border. Padding is inside the border, between the border and content. Move the
+                    sliders to compare them.
+                </p>
+            </section>
 
-  .container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
+            <section id="shorthand" class="reference-section" aria-labelledby="shorthand-title">
+                <div class="section-heading">
+                    <h2 id="shorthand-title">Shorthand & Logical Properties</h2>
+                    <p>
+                        Use one to four values, or choose logical properties when spacing should follow the writing
+                        mode.
+                    </p>
+                </div>
+                <div class="table-scroll" role="region" aria-label="Spacing shorthand reference" tabindex="0">
+                    <table class="reference-table">
+                        <caption>
+                            The same ordering applies to margin and padding.
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Values</th>
+                                <th scope="col">Sides affected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>8px</code></td>
+                                <td>All four sides</td>
+                            </tr>
+                            <tr>
+                                <td><code>8px 16px</code></td>
+                                <td>Top and bottom; left and right</td>
+                            </tr>
+                            <tr>
+                                <td><code>8px 16px 24px</code></td>
+                                <td>Top; left and right; bottom</td>
+                            </tr>
+                            <tr>
+                                <td><code>8px 16px 24px 32px</code></td>
+                                <td>Top; right; bottom; left</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="standalone-source">
+                    <p class="example-label">CSS</p>
+                    <pre><code>.example {
+    margin: 8px 16px 24px 32px;
+    padding-block: 12px;
+    padding-inline: 20px;
+}</code></pre>
+                </div>
+                <p class="usage-note">
+                    <code>block</code> and <code>inline</code> properties follow the writing mode. Margin can be
+                    negative; padding cannot.
+                </p>
+            </section>
 
-  .box {
-    width: 200px;
-    height: 200px;
-    background-color: #f0f0f0;
-    border: 2px solid #333;
-    margin: 50px; 
-    padding: 30px; 
-    position: relative;
-  }
-  
-  .margin-top,
-  .margin-right,
-  .margin-bottom,
-  .margin-left {
-    position: absolute;
-    background-color: red;
-  }
+            <section id="box-sizing" class="reference-section" aria-labelledby="box-sizing-title">
+                <div class="section-heading">
+                    <h2 id="box-sizing-title">How Padding Affects Width</h2>
+                    <p>The same declared width produces different outer widths depending on box-sizing.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.box {
+    width: 160px;
+    padding: 20px;
+    border: 2px solid #0056b3;
+}
 
-  .padding-top,
-  .padding-right,
-  .padding-bottom,
-  .padding-left {
-    position: absolute;
-    background-color: blue; 
-  }
+.content-box { box-sizing: content-box; }
+.border-box { box-sizing: border-box; }</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="sizing-comparison">
+                                <div>
+                                    <p class="demo-caption">content-box · outer width 204px</p>
+                                    <div class="sizing-demo sizing-content">Content</div>
+                                </div>
+                                <div>
+                                    <p class="demo-caption">border-box · outer width 160px</p>
+                                    <div class="sizing-demo sizing-border">Content</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    With <code>content-box</code>, padding and borders add to the declared width: 160 + 40 + 4 = 204px.
+                    With <code>border-box</code>, they fit inside 160px. Margin is outside both measurements.
+                </p>
+            </section>
 
-  .margin-top { top: -2px; left: -50px; width: calc(100% + 100px); height: 2px; }
-  .margin-right { top: -50px; right: -2px; width: 2px; height: calc(100% + 100px); }
-  .margin-bottom { bottom: -2px; left: -50px; width: calc(100% + 100px); height: 2px; }
-  .margin-left { top: -50px; left: -2px; width: 2px; height: calc(100% + 100px); }
-  
-  .padding-top { top: 28px; left: 28px; right: 28px; height: 2px; }
-  .padding-right { top: 28px; right: 28px; bottom: 28px; width: 2px; }
-  .padding-bottom { bottom: 28px; left: 28px; right: 28px; height: 2px; }
-  .padding-left { top: 28px; left: 28px; bottom: 28px; width: 2px; }
-  
-  .text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: #333;
-  }
-  
-  .margin-text {
-    top: -70px;
-  }
-
-  .padding-text {
-    bottom: -50px;
-  }
-
-  .m{
-    color: red;
-  }
-
-  .p{
-    color: blue;
-  }
-</style>
-</head>
-<body>
-  <p><b>Margin:</b> <span class="m">top right bottom left</span></p>
-  <p><b>Padding:</b> <span class="p">top right bottom left</span></p>
-<div class="container">
-  <div class="box">
-    <div class="margin-top"></div>
-    <div class="margin-right"></div>
-    <div class="margin-bottom"></div>
-    <div class="margin-left"></div>
-    
-    <div class="padding-top"></div>
-    <div class="padding-right"></div>
-    <div class="padding-bottom"></div>
-    <div class="padding-left"></div>
-    
-    <div class="text margin-text">Margin</div>
-    <div class="text padding-text">Padding</div>
-  </div>
-</div>
-
-</body>
+            <section id="centering" class="reference-section" aria-labelledby="centering-title">
+                <div class="section-heading">
+                    <h2 id="centering-title">Center a Block</h2>
+                    <p>
+                        Auto inline margins share the available horizontal space when a block has a smaller width than
+                        its container.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.centered {
+    width: 160px;
+    max-width: 100%;
+    margin-inline: auto;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="centering-stage"><div class="centered-block">Centered block</div></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Vertical margins:</strong> In normal block flow, some adjoining vertical margins collapse.
+                    Two positive margins can produce the larger gap, rather than their sum. Padding does not collapse.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/margin">MDN margin</a
+                    >,
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/padding">padding</a>,
+                    and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing"
+                        >box-sizing</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

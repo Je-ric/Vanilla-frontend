@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse HTML, CSS, and MySQL cheatsheets and interactive examples in one place.">
+  <title>Cheatsheets | Frontend Reference</title>
+  <link rel="stylesheet" href="./css/cheatsheets.css">
+  <script src="./js/cheatsheets.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to cheatsheet</a>
+  <header class="app-header flex items-center gap-[12px]">
+    <a class="brand" href="#overview">Cheatsheets</a>
+    <span class="header-description">HTML, CSS &amp; MySQL reference</span>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Topics</button>
+  </header>
+
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar" aria-label="Browse cheatsheets">
+      <label class="search-label" for="topic-search">Find a topic</label>
+      <input id="topic-search" type="search" placeholder="Search cheatsheets…" autocomplete="off" aria-controls="topic-navigation" disabled>
+      <p id="search-status" class="search-status" role="status">15 cheatsheets</p>
+
+      <nav id="topic-navigation" aria-label="Cheatsheet topics">
+        <a class="topic-link overview-link" href="#overview" aria-current="page">Overview</a>
+        <section class="topic-group" aria-labelledby="html-group">
+          <h2 id="html-group">HTML &amp; Forms</h2>
+          <ul>
+            <li><a class="topic-link" href="./Text.html" data-topic="text" data-description="Headings, paragraphs, and text elements." data-keywords="typography formatting">Text</a></li>
+            <li><a class="topic-link" href="./Input%20Types.html" data-topic="input-types" data-description="Explore native input fields and controls." data-keywords="form checkbox date select textarea">Input Types</a></li>
+            <li><a class="topic-link" href="./Input-Ouput.html" data-topic="input-output" data-description="Simple calculators using inputs and outputs." data-keywords="calculator addition subtraction multiplication division">Input / Output</a></li>
+          </ul>
+        </section>
+        <section class="topic-group" aria-labelledby="layout-group">
+          <h2 id="layout-group">CSS Layout</h2>
+          <ul>
+            <li><a class="topic-link" href="./Alignment.html" data-topic="alignment" data-description="Compare text alignment options." data-keywords="text align center justify">Alignment</a></li>
+            <li><a class="topic-link" href="./margin-padding.html" data-topic="margin-padding" data-description="See the difference between outer and inner spacing." data-keywords="box model spacing">Margin &amp; Padding</a></li>
+            <li><a class="topic-link" href="./Flex-box.html" data-topic="flexbox" data-description="Experiment with flexible layouts and alignment." data-keywords="flex direction wrap justify">Flexbox</a></li>
+            <li><a class="topic-link" href="./Grid.html" data-topic="grid" data-description="Adjust rows, columns, spacing, and grid items." data-keywords="grid template rows columns gap">Grid</a></li>
+            <li><a class="topic-link" href="./Overflow.html" data-topic="overflow" data-description="Compare clipping and scrolling behavior." data-keywords="scroll hidden auto clip">Overflow</a></li>
+          </ul>
+        </section>
+        <section class="topic-group" aria-labelledby="appearance-group">
+          <h2 id="appearance-group">CSS Appearance</h2>
+          <ul>
+            <li><a class="topic-link" href="./Color%20-%20Font.html" data-topic="color-font" data-description="Color, font, and image styling examples." data-keywords="typography image">Color &amp; Font</a></li>
+            <li><a class="topic-link" href="./Border.html" data-topic="border" data-description="Explore border styles and shapes." data-keywords="outline radius rounded">Border</a></li>
+          </ul>
+        </section>
+        <section class="topic-group" aria-labelledby="effects-group">
+          <h2 id="effects-group">CSS Effects &amp; Interaction</h2>
+          <ul>
+            <li><a class="topic-link" href="./Cursor.html" data-topic="cursor" data-description="Preview cursor styles by hovering over examples." data-keywords="pointer mouse hover">Cursor</a></li>
+            <li><a class="topic-link" href="./Pseudo-classes.html" data-topic="pseudo-classes" data-description="Explore focus, validation, hover, and related states." data-keywords="has invalid selection form accordion">Pseudo-classes</a></li>
+            <li><a class="topic-link" href="./Transform.html" data-topic="transform" data-description="Examples of rotation, scale, translation, and skew." data-keywords="rotate scale translate skew 3d">Transform</a></li>
+            <li><a class="topic-link" href="./Mix-Blend-mode.html" data-topic="mix-blend-mode" data-description="See blend modes applied to video and text." data-keywords="media background video">Mix Blend Mode</a></li>
+          </ul>
+        </section>
+        <section class="topic-group" aria-labelledby="database-group">
+          <h2 id="database-group">Database</h2>
+          <ul>
+            <li><a class="topic-link" href="./mysql_cheatsheet.html" data-topic="mysql" data-description="SQL syntax for tables, queries, joins, and functions." data-keywords="database sql crud select join">MySQL</a></li>
+          </ul>
+        </section>
+      </nav>
+      <p id="no-results" class="empty-state" hidden>No matching topics. Try a different search.</p>
+      <noscript><p>Choose a topic to open its standalone page. Enable JavaScript to use the shared viewer and search.</p></noscript>
+    </aside>
+
+    <main id="workspace" class="workspace min-w-0" tabindex="-1">
+      <header class="workspace-header flex flex-wrap items-center gap-[12px]">
+        <div class="topic-heading min-w-0">
+          <p id="topic-category" class="topic-category">Frontend reference</p>
+          <h1 id="topic-title" tabindex="-1">Overview</h1>
+        </div>
+        <a id="standalone-link" class="standalone-link" target="_blank" rel="noopener" hidden>Open standalone <span class="sr-only">(new tab)</span><span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section id="overview" class="overview" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">Your cheatsheets, in one place.</h2>
+        <p>Choose a topic to explore its examples. Keep the topic list beside you, or open a cheatsheet in its own tab for more space.</p>
+        <p class="overview-note">Switching topics reloads the selected demo. Bookmark a topic to come back to it.</p>
+        <p id="route-message" role="status" hidden></p>
+        <div id="topic-directory" class="topic-directory"></div>
+      </section>
+      <div id="viewer" class="viewer" hidden></div>
+      <p id="navigation-status" class="sr-only" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,150 +1,463 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive Flexbox Playground</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      margin: 40px;
-      background: #f0f2f5;
-      color: #333;
-    }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Learn how items share space along a main axis. Try guided layouts, inspect their CSS, and learn when Flexbox is a useful choice."
+        />
+        <title>Flexbox | CSS Layout Learning Guide</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/layout-guides.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+        <script src="./js/layout-guides.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Layout</p>
+                <h1>Flexbox</h1>
+                <p class="sheet-intro">
+                    Learn how items share space along a main axis. Try guided layouts, inspect their CSS, and learn when
+                    Flexbox is a useful choice.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#basics">Start here</a>
+                <a href="#playground">Playground</a>
+                <a href="#properties">Read the properties</a>
+                <a href="#wrapping">Wrapping vs. tracks</a>
+                <a href="#recipes">Use it in a project</a>
+                <a href="#choose">Grid or Flexbox?</a>
+                <a href="#practice">Try it yourself</a>
+            </nav>
+            <section id="basics" class="reference-section" aria-labelledby="basics-title">
+                <div class="section-heading"><h2 id="basics-title">What is Flexbox?</h2></div>
+                <p>
+                    Flexbox lays out the direct children of a container along one main axis. That axis can run across a
+                    row or down a column. The perpendicular direction is the cross axis.
+                </p>
+                <ol class="learning-steps">
+                    <li>Put <code>display: flex</code> on the parent.</li>
+                    <li>Choose the main axis with <code>flex-direction</code>.</li>
+                    <li>
+                        Distribute items with <code>justify-content</code>, align them with <code>align-items</code>,
+                        and add <code>gap</code>.
+                    </li>
+                    <li>Use <code>flex</code> on the children to control growth, shrinking, and starting size.</li>
+                </ol>
+                <pre><code>.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}</code></pre>
+            </section>
 
-    h1 {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-      margin-bottom: 30px;
-      padding: 20px;
-      background-color: #fff;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      max-width: 900px;
-      margin-inline: auto;
-    }
-
-    label {
-      font-weight: bold;
-      margin-bottom: 5px;
-      display: block;
-    }
-
-    select {
-      width: 100%;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
-
-    .container {
-      display: flex;
-      height: 300px;
-      background: #fff;
-      border: 2px dashed #007bff;
-      border-radius: 10px;
-      justify-content: space-around;
-      align-items: center;
-      flex-wrap: wrap;
-      padding: 20px;
-      max-width: 900px;
-      margin-inline: auto;
-      transition: all 0.3s ease-in-out;
-    }
-
-    .box {
-      width: 80px;
-      height: 80px;
-      background-color: #007bff;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      border-radius: 8px;
-      font-size: 1.2rem;
-    }
-
-    .property-label {
-      text-align: center;
-      font-size: 0.95rem;
-      margin-top: 10px;
-      color: #666;
-    }
-  </style>
-</head>
-<body>
-
-<h1>CSS Flexbox Playground</h1>
-
-<div class="controls">
-  <div>
-    <label for="flex-direction">Flex Direction</label>
-    <select id="flex-direction" onchange="updateFlex()">
-      <option value="row">row</option>
-      <option value="row-reverse">row-reverse</option>
-      <option value="column">column</option>
-      <option value="column-reverse">column-reverse</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="justify-content">Justify Content</label>
-    <select id="justify-content" onchange="updateFlex()">
-      <option value="flex-start">flex-start</option>
-      <option value="flex-end">flex-end</option>
-      <option value="center" selected>center</option>
-      <option value="space-between">space-between</option>
-      <option value="space-around">space-around</option>
-      <option value="space-evenly">space-evenly</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="align-items">Align Items</label>
-    <select id="align-items" onchange="updateFlex()">
-      <option value="flex-start">flex-start</option>
-      <option value="flex-end">flex-end</option>
-      <option value="center" selected>center</option>
-      <option value="baseline">baseline</option>
-      <option value="stretch">stretch</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="align-content">Align Content</label>
-    <select id="align-content" onchange="updateFlex()">
-      <option value="flex-start">flex-start</option>
-      <option value="flex-end">flex-end</option>
-      <option value="center">center</option>
-      <option value="space-between">space-between</option>
-      <option value="space-around">space-around</option>
-      <option value="stretch" selected>stretch</option>
-    </select>
-  </div>
-</div>
-
-<div class="container" id="flex-container">
-  <div class="box">1</div>
-  <div class="box">2</div>
-  <div class="box">3</div>
-  <div class="box">4</div>
-</div>
-
-<script>
-function updateFlex() {
-  const container = document.getElementById('flex-container');
-  container.style.flexDirection = document.getElementById('flex-direction').value;
-  container.style.justifyContent = document.getElementById('justify-content').value;
-  container.style.alignItems = document.getElementById('align-items').value;
-  container.style.alignContent = document.getElementById('align-content').value;
+            <section
+                id="playground"
+                class="reference-section layout-guide"
+                data-layout-guide="flex"
+                aria-labelledby="playground-title"
+            >
+                <div class="section-heading">
+                    <h2 id="playground-title">Try the Flexbox playground</h2>
+                    <p>
+                        Choose a scenario, then change one setting at a time. The preview, explanation, and layout CSS
+                        stay in sync.
+                    </p>
+                </div>
+                <div class="preset-row flex flex-wrap gap-[12px]" aria-label="Guided scenarios">
+                    <button type="button" class="preset-button" data-preset="toolbar" aria-pressed="false" disabled>
+                        Toolbar</button
+                    ><button type="button" class="preset-button" data-preset="stack" aria-pressed="false" disabled>
+                        Vertical stack</button
+                    ><button type="button" class="preset-button" data-preset="tags" aria-pressed="false" disabled>
+                        Wrapping tags</button
+                    ><button type="button" class="preset-button" data-preset="stretch" aria-pressed="false" disabled>
+                        Stretch items</button
+                    ><button type="button" class="preset-button" data-reset disabled>Reset playground</button>
+                </div>
+                <p class="scenario-note" data-scenario>Start with the defaults and change one property.</p>
+                <fieldset class="lab-controls" disabled>
+                    <legend>Layout controls</legend>
+                    <div class="lab-control-grid">
+                        <div class="lab-control">
+                            <label for="flex-direction">Direction</label
+                            ><select
+                                id="flex-direction"
+                                data-control="direction"
+                                aria-describedby="flex-direction-hint"
+                            >
+                                <option value="row" selected>row</option>
+                                <option value="row-reverse">row-reverse</option>
+                                <option value="column">column</option>
+                                <option value="column-reverse">column-reverse</option>
+                            </select>
+                            <p id="flex-direction-hint" class="control-hint">
+                                Changes the main axis. Reverse values change visual order.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-wrap">Wrapping</label
+                            ><select id="flex-wrap" data-control="wrap" aria-describedby="flex-wrap-hint">
+                                <option value="nowrap" selected>nowrap</option>
+                                <option value="wrap">wrap</option>
+                            </select>
+                            <p id="flex-wrap-hint" class="control-hint">
+                                Allow extra lines when items no longer fit on one line.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-justify">Justify content</label
+                            ><select id="flex-justify" data-control="justify" aria-describedby="flex-justify-hint">
+                                <option value="flex-start" selected>flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-around">space-around</option>
+                                <option value="space-evenly">space-evenly</option>
+                            </select>
+                            <p id="flex-justify-hint" class="control-hint">
+                                Distributes free space along the main axis.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-align">Align items</label
+                            ><select id="flex-align" data-control="align" aria-describedby="flex-align-hint">
+                                <option value="center" selected>center</option>
+                                <option value="stretch">stretch</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="baseline">baseline</option>
+                            </select>
+                            <p id="flex-align-hint" class="control-hint">
+                                Aligns items along the cross axis within each line.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-content">Align content</label
+                            ><select id="flex-content" data-control="content" aria-describedby="flex-content-hint">
+                                <option value="stretch" selected>stretch</option>
+                                <option value="flex-start">flex-start</option>
+                                <option value="center">center</option>
+                                <option value="flex-end">flex-end</option>
+                                <option value="space-between">space-between</option>
+                                <option value="space-around">space-around</option>
+                            </select>
+                            <p id="flex-content-hint" class="control-hint">
+                                Positions the line group in a wrapping container. Has no effect with nowrap.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-sizing">Item sizing</label
+                            ><select id="flex-sizing" data-control="sizing" aria-describedby="flex-sizing-hint">
+                                <option value="shrink" selected>0 1 96px · can shrink</option>
+                                <option value="fixed">0 0 96px · fixed basis</option>
+                                <option value="grow">1 1 96px · can grow</option>
+                            </select>
+                            <p id="flex-sizing-hint" class="control-hint">
+                                The values are grow, shrink, and basis. Space is still needed for padding and gaps.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-gap"
+                                >Gap
+                                <output for="flex-gap" data-value="gap" data-unit="px" aria-live="off"
+                                    >12px</output
+                                ></label
+                            ><input
+                                id="flex-gap"
+                                type="range"
+                                min="0"
+                                max="32"
+                                value="12"
+                                data-control="gap"
+                                aria-describedby="flex-gap-hint"
+                            />
+                            <p id="flex-gap-hint" class="control-hint">
+                                Space between items; padding is space inside the container.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-count"
+                                >Items
+                                <output for="flex-count" data-value="count" data-unit="" aria-live="off"
+                                    >4</output
+                                ></label
+                            ><input
+                                id="flex-count"
+                                type="range"
+                                min="2"
+                                max="10"
+                                value="4"
+                                data-control="count"
+                                aria-describedby="flex-count-hint"
+                            />
+                            <p id="flex-count-hint" class="control-hint">Numbered items follow their HTML order.</p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="flex-width"
+                                >Container width
+                                <output for="flex-width" data-value="width" data-unit="%" aria-live="off"
+                                    >100%</output
+                                ></label
+                            ><input
+                                id="flex-width"
+                                type="range"
+                                min="50"
+                                max="100"
+                                value="100"
+                                data-control="width"
+                                aria-describedby="flex-width-hint"
+                            />
+                            <p id="flex-width-hint" class="control-hint">
+                                Narrow the container to reveal shrinking or wrapping.
+                            </p>
+                        </div>
+                    </div>
+                </fieldset>
+                <noscript
+                    ><p class="usage-note">
+                        Enable JavaScript to change the playground controls. The explanations and static examples below
+                        remain available.
+                    </p></noscript
+                >
+                <a class="preview-jump" href="#flex-preview">Jump to the preview</a>
+                <div class="axis-legend" aria-label="Preview axes">
+                    <span data-main-axis>Main axis →</span><span data-cross-axis>Cross axis ↓</span>
+                </div>
+                <div id="flex-preview" class="lab-stage" role="region" aria-label="Flexbox preview" tabindex="0">
+                    <ol class="demo-flex" data-preview role="list">
+                        <li class="layout-item">1</li>
+                        <li class="layout-item">2</li>
+                        <li class="layout-item">3</li>
+                        <li class="layout-item">4</li>
+                    </ol>
+                </div>
+                <p class="layout-observation" data-observation role="status"></p>
+                <div class="live-code">
+                    <h3>Layout CSS for this preview</h3>
+                    <p class="hint">
+                        These rules reproduce the layout. The page stylesheet supplies the blue colors and labels.
+                    </p>
+                    <pre><code data-live-css>.demo-flex {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: stretch;
+    gap: 12px;
 }
-</script>
+.layout-item { flex: 0 1 96px; }</code></pre>
+                    <details class="html-source">
+                        <summary>HTML for the current items</summary>
+                        <pre><code data-live-html>&lt;ol class=&quot;demo-flex&quot; role=&quot;list&quot;&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;1&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;2&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;3&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;4&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </details>
+                </div>
+            </section>
 
-</body>
+            <section id="properties" class="reference-section" aria-labelledby="properties-title">
+                <div class="section-heading"><h2 id="properties-title">Understand the Axes and Item Sizes</h2></div>
+                <div class="table-scroll" role="region" aria-label="Flexbox properties" tabindex="0">
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Property</th>
+                                <th scope="col">What it changes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>flex-direction</code></td>
+                                <td>
+                                    Sets the main axis. In this horizontal writing mode, row is horizontal and column is
+                                    vertical.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>justify-content</code></td>
+                                <td>
+                                    Distributes remaining main-axis space. Growing items may consume that space first.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>align-items</code></td>
+                                <td>
+                                    Aligns each item on the cross axis. Stretch needs an automatic cross size to visibly
+                                    stretch it.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>align-content</code></td>
+                                <td>
+                                    Distributes flex lines when wrapping is enabled. It is different from aligning
+                                    individual items.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>flex: grow shrink basis</code></td>
+                                <td>
+                                    Controls an item: how it shares extra space, whether it may shrink, and its starting
+                                    main size.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="usage-note">
+                    The playground uses automatic item heights so stretch has a visible effect. Its second item has a
+                    larger font to make baseline alignment easier to see. Reverse directions change presentation, while
+                    keyboard and reading order continue to follow the HTML.
+                </p>
+            </section>
+
+            <section id="wrapping" class="reference-section" aria-labelledby="wrapping-title">
+                <div class="section-heading"><h2 id="wrapping-title">Why Wrapped Flexbox Differs from Grid</h2></div>
+                <p>Wrapping does not turn Flexbox into a shared column grid. Compare the third item below.</p>
+                <div class="line-comparison">
+                    <div>
+                        <h3>Flexbox: each line shares its own space</h3>
+                        <div class="comparison-flex"><span>1</span><span>2</span><span>3</span></div>
+                        <p class="hint">The last item can grow across the new line.</p>
+                    </div>
+                    <div>
+                        <h3>Grid: column tracks continue across rows</h3>
+                        <div class="comparison-grid"><span>1</span><span>2</span><span>3</span></div>
+                        <p class="hint">The last item occupies the first column of the next row.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="recipes" class="reference-section" aria-labelledby="recipes-title">
+                <div class="section-heading"><h2 id="recipes-title">Practical Flexbox Patterns</h2></div>
+                <p>
+                    Use a flexible row for a toolbar whose title and details need to stay together while adapting to
+                    available space.
+                </p>
+                <div class="recipe-toolbar">
+                    <strong>Project Alpha</strong>
+                    <div class="recipe-actions"><span>Draft</span><span>Updated today</span></div>
+                </div>
+                <pre><code>.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.details { display: flex; flex-wrap: wrap; gap: 12px; }</code></pre>
+                <h3>Avatar beside text</h3>
+                <div class="recipe-profile">
+                    <div class="recipe-avatar" aria-hidden="true">A</div>
+                    <div>
+                        <strong>Alex, frontend learner</strong>
+                        <p>The avatar keeps its size while the text takes the remaining room.</p>
+                    </div>
+                </div>
+                <pre><code>.profile { display: flex; align-items: flex-start; gap: 12px; }
+.avatar { flex: 0 0 48px; }
+.profile-body { flex: 1; min-width: 0; }</code></pre>
+            </section>
+
+            <section id="choose" class="reference-section" aria-labelledby="choose-title">
+                <div class="section-heading"><h2 id="choose-title">When Should You Use Each?</h2></div>
+                <div class="table-scroll" role="region" aria-label="Choosing Grid or Flexbox" tabindex="0">
+                    <table class="reference-table">
+                        <caption>
+                            Start with the relationships your content needs. Both methods can be combined.
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Layout need</th>
+                                <th scope="col">Good starting point</th>
+                                <th scope="col">Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Navigation, toolbar, or button row</td>
+                                <td>Flexbox</td>
+                                <td>Items share space along a main axis.</td>
+                            </tr>
+                            <tr>
+                                <td>Avatar beside text, or a vertical content stack</td>
+                                <td>Flexbox</td>
+                                <td>Size and align a small group in one direction.</td>
+                            </tr>
+                            <tr>
+                                <td>Cards aligned in rows and columns</td>
+                                <td>Grid</td>
+                                <td>Shared tracks keep columns consistent across rows.</td>
+                            </tr>
+                            <tr>
+                                <td>Page regions or a dashboard</td>
+                                <td>Grid</td>
+                                <td>Plan placement and spans in two dimensions.</td>
+                            </tr>
+                            <tr>
+                                <td>A card collection with aligned card footers</td>
+                                <td>Grid outside, Flexbox inside</td>
+                                <td>Grid arranges the cards; Flexbox distributes each card's content.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="usage-note">
+                    These are starting points, rather than strict rules. Choose the simpler method for the relationships
+                    you need. <a href="./index.html#grid" target="_top">Open the other layout guide</a>.
+                </p>
+            </section>
+
+            <section id="practice" class="reference-section" aria-labelledby="practice-title">
+                <div class="section-heading"><h2 id="practice-title">Small Exercises</h2></div>
+                <ol class="learning-steps">
+                    <li>
+                        Choose <strong>Vertical stack</strong>, then change justify-content to space-between. Watch the
+                        vertical spacing.
+                    </li>
+                    <li>
+                        Choose <strong>Wrapping tags</strong>, then reduce the container width. Increase the item count
+                        and compare align-content values.
+                    </li>
+                    <li>Choose <strong>Stretch items</strong>, then compare center and stretch under align-items.</li>
+                </ol>
+                <details class="lesson-answer">
+                    <summary>Check your understanding: why does justify-content change direction?</summary>
+                    <p>
+                        It follows the main axis. That axis is horizontal for row and vertical for column in this demo.
+                    </p>
+                </details>
+                <details class="lesson-answer">
+                    <summary>Common mistake: why does align-content seem inactive?</summary>
+                    <p>
+                        A nowrap flex container has one flex line, so align-content does not apply. With wrap enabled,
+                        it distributes the line group along the cross axis. Extra cross-axis space is needed for that
+                        distribution to be visible.
+                    </p>
+                </details>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    References:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts"
+                        >MDN Flexbox basics</a
+                    >
+                    and
+                    <a
+                        href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods"
+                        >Grid and other layout methods</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

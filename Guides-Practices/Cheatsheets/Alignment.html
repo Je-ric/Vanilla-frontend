@@ -1,50 +1,245 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text-Alignment</title>
-    <style>
-        .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            width: 100%;
-        }
-        .code {
-            flex: 1;
-            padding: 10px;
-            background-color: #f0f0f0;
-            border-radius: 5px;
-            margin-right: 20px;
-            border: 1px solid #ccc;
-        }
-        .output {
-            flex: 4;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="code">
-            <p>text-align:center;</p>
-            <p>text-align:start;</p>
-            <p>text-align:end;</p>
-            <p>text-align:left;</p>
-            <p>text-align:right;</p>
-            <p>text-align:justify;</p>
-        </div>
-        <div class="output">
-            <p style="text-align:center;">Center</p>
-            <p style="text-align:start;">Start</p>
-            <p style="text-align:end;">End</p>
-            <p style="text-align:left;">Left</p>
-            <p style="text-align:right;">Right</p>
-            <p style="text-align:justify;">Justify</p>
-        </div>
-    </div>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Compare the six common text alignment values and see how writing direction changes logical alignment."
+        />
+        <title>Alignment | CSS Layout Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Layout</p>
+                <h1>Alignment</h1>
+                <p class="sheet-intro">
+                    Compare the six common text alignment values and see how writing direction changes logical
+                    alignment.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#left">left</a>
+                <a href="#center">center</a>
+                <a href="#right">right</a>
+                <a href="#start">start</a>
+                <a href="#end">end</a>
+                <a href="#justify">justify</a>
+                <a href="#direction">Writing direction</a>
+            </nav>
+            <section id="left" class="reference-section" aria-labelledby="left-title">
+                <div class="section-heading">
+                    <h2 id="left-title">text-align: left</h2>
+                    <p>Aligns inline content to the physical left edge.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: left;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-left">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="center" class="reference-section" aria-labelledby="center-title">
+                <div class="section-heading">
+                    <h2 id="center-title">text-align: center</h2>
+                    <p>Centers inline content within the block.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: center;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-center">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="right" class="reference-section" aria-labelledby="right-title">
+                <div class="section-heading">
+                    <h2 id="right-title">text-align: right</h2>
+                    <p>Aligns inline content to the physical right edge.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: right;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-right">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="start" class="reference-section" aria-labelledby="start-title">
+                <div class="section-heading">
+                    <h2 id="start-title">text-align: start</h2>
+                    <p>
+                        Uses the start edge of the writing direction: left for left-to-right text, right for
+                        right-to-left text.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: start;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-start">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="end" class="reference-section" aria-labelledby="end-title">
+                <div class="section-heading">
+                    <h2 id="end-title">text-align: end</h2>
+                    <p>
+                        Uses the end edge of the writing direction: right for left-to-right text, left for right-to-left
+                        text.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: end;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-end">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="justify" class="reference-section" aria-labelledby="justify-title">
+                <div class="section-heading">
+                    <h2 id="justify-title">text-align: justify</h2>
+                    <p>
+                        Distributes spacing to align both edges. The final line normally remains aligned to the start.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.sample {
+    text-align: justify;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="alignment-stage">
+                                <p class="alignment-sample align-justify">
+                                    Text alignment controls where each line sits inside its container. This example has
+                                    enough words to show how wrapped lines behave.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="direction" class="reference-section" aria-labelledby="direction-title">
+                <div class="section-heading">
+                    <h2 id="direction-title">Writing Direction</h2>
+                    <p>Compare logical start alignment with different text directions.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>/* Logical alignment follows the direction. */
+.sample {
+    text-align: start;
+}
+
+/* HTML: &lt;p dir=&quot;rtl&quot; class=&quot;sample&quot;&gt;...&lt;/p&gt; */</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="direction-comparison">
+                                <div>
+                                    <p class="demo-caption">Left to right · start</p>
+                                    <p class="alignment-sample align-start" dir="ltr">Start of this line.</p>
+                                </div>
+                                <div>
+                                    <p class="demo-caption">Right to left · start</p>
+                                    <p class="alignment-sample align-start" dir="rtl">Start of this line.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> <code>text-align</code> aligns inline content inside a block. To center
+                    the block itself, give it a width and use <code>margin-inline: auto</code>. It does not control
+                    vertical alignment.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align"
+                        >MDN text-align</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

@@ -1,106 +1,253 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Calculator</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f0f0f0;
-        }
-        .calculator {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 250px;
-            margin: 20px;
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-        }
-        .calculator form {
-            width: 100%;
-            margin-bottom: 10px;
-        }
-        input[type="number"] {
-            width: calc(100% - 20px);
-            margin-bottom: 10px;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            box-sizing: border-box;
-        }
-        input[type="submit"] {
-            width: calc(100% - 20px);
-            padding: 8px;
-            background-color: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        input[type="submit"]:hover {
-            background-color: #0056b3;
-        }
-        output {
-            width: calc(100% - 20px);
-            display: block;
-            margin-top: 10px;
-            font-weight: bold;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Four small calculators showing how form inputs and calculated outputs work together."
+        />
+        <title>Input / Output | HTML &amp; Forms Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">HTML &amp; Forms</p>
+                <h1>Input / Output</h1>
+                <p class="sheet-intro">
+                    Four small calculators showing how form inputs and calculated outputs work together.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#calculators">Calculators</a>
+                <a href="#how-it-works">How it works</a>
+            </nav>
+            <section id="calculators" class="reference-section" aria-labelledby="calculators-title">
+                <div class="section-heading">
+                    <h2 id="calculators-title">Try the calculators</h2>
+                    <p>Results update as you type. Decimals and negative numbers are supported.</p>
+                </div>
+                <div class="calculator-grid">
+                    <form class="calculator" data-calculator="add" aria-labelledby="add-title" novalidate>
+                        <div class="calculator-heading">
+                            <h3 id="add-title">Addition</h3>
+                            <span aria-hidden="true">+</span>
+                        </div>
+                        <div class="number-fields">
+                            <div class="field">
+                                <label for="add-first">First number</label
+                                ><input
+                                    id="add-first"
+                                    name="first"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="add-first-error"
+                                />
+                                <p id="add-first-error" class="field-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="add-second">Second number</label
+                                ><input
+                                    id="add-second"
+                                    name="second"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="add-second-error"
+                                />
+                                <p id="add-second-error" class="field-error" hidden></p>
+                            </div>
+                        </div>
+                        <div class="calculation-result">
+                            <p id="add-result-label" class="example-label">Result</p>
+                            <output for="add-first add-second" aria-labelledby="add-result-label" aria-live="polite"
+                                >Enter two numbers.</output
+                            >
+                        </div>
+                        <button class="secondary-button" type="reset">Clear addition</button>
+                    </form>
+                    <form class="calculator" data-calculator="subtract" aria-labelledby="subtract-title" novalidate>
+                        <div class="calculator-heading">
+                            <h3 id="subtract-title">Subtraction</h3>
+                            <span aria-hidden="true">−</span>
+                        </div>
+                        <div class="number-fields">
+                            <div class="field">
+                                <label for="subtract-first">First number</label
+                                ><input
+                                    id="subtract-first"
+                                    name="first"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="subtract-first-error"
+                                />
+                                <p id="subtract-first-error" class="field-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="subtract-second">Second number</label
+                                ><input
+                                    id="subtract-second"
+                                    name="second"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="subtract-second-error"
+                                />
+                                <p id="subtract-second-error" class="field-error" hidden></p>
+                            </div>
+                        </div>
+                        <div class="calculation-result">
+                            <p id="subtract-result-label" class="example-label">Result</p>
+                            <output
+                                for="subtract-first subtract-second"
+                                aria-labelledby="subtract-result-label"
+                                aria-live="polite"
+                                >Enter two numbers.</output
+                            >
+                        </div>
+                        <button class="secondary-button" type="reset">Clear subtraction</button>
+                    </form>
+                    <form class="calculator" data-calculator="multiply" aria-labelledby="multiply-title" novalidate>
+                        <div class="calculator-heading">
+                            <h3 id="multiply-title">Multiplication</h3>
+                            <span aria-hidden="true">×</span>
+                        </div>
+                        <div class="number-fields">
+                            <div class="field">
+                                <label for="multiply-first">First number</label
+                                ><input
+                                    id="multiply-first"
+                                    name="first"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="multiply-first-error"
+                                />
+                                <p id="multiply-first-error" class="field-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="multiply-second">Second number</label
+                                ><input
+                                    id="multiply-second"
+                                    name="second"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="multiply-second-error"
+                                />
+                                <p id="multiply-second-error" class="field-error" hidden></p>
+                            </div>
+                        </div>
+                        <div class="calculation-result">
+                            <p id="multiply-result-label" class="example-label">Result</p>
+                            <output
+                                for="multiply-first multiply-second"
+                                aria-labelledby="multiply-result-label"
+                                aria-live="polite"
+                                >Enter two numbers.</output
+                            >
+                        </div>
+                        <button class="secondary-button" type="reset">Clear multiplication</button>
+                    </form>
+                    <form class="calculator" data-calculator="divide" aria-labelledby="divide-title" novalidate>
+                        <div class="calculator-heading">
+                            <h3 id="divide-title">Division</h3>
+                            <span aria-hidden="true">÷</span>
+                        </div>
+                        <div class="number-fields">
+                            <div class="field">
+                                <label for="divide-first">First number</label
+                                ><input
+                                    id="divide-first"
+                                    name="first"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="divide-first-error"
+                                />
+                                <p id="divide-first-error" class="field-error" hidden></p>
+                            </div>
+                            <div class="field">
+                                <label for="divide-second">Second number</label
+                                ><input
+                                    id="divide-second"
+                                    name="second"
+                                    type="number"
+                                    step="any"
+                                    required
+                                    aria-describedby="divide-second-error"
+                                />
+                                <p id="divide-second-error" class="field-error" hidden></p>
+                            </div>
+                        </div>
+                        <div class="calculation-result">
+                            <p id="divide-result-label" class="example-label">Result</p>
+                            <output
+                                for="divide-first divide-second"
+                                aria-labelledby="divide-result-label"
+                                aria-live="polite"
+                                >Enter two numbers.</output
+                            >
+                        </div>
+                        <button class="secondary-button" type="reset">Clear division</button>
+                    </form>
+                </div>
+                <p class="hint">
+                    Displayed results are rounded to 12 significant digits. JavaScript uses floating-point arithmetic.
+                </p>
+            </section>
+            <section id="how-it-works" class="reference-section" aria-labelledby="how-it-works-title">
+                <div class="section-heading">
+                    <h2 id="how-it-works-title">How input becomes output</h2>
+                    <p>
+                        The input elements collect values. JavaScript calculates a result, and output displays it. The
+                        output's for attribute identifies the controls that contribute to the result.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;label for=&quot;first&quot;&gt;First number&lt;/label&gt;
+&lt;input id=&quot;first&quot; type=&quot;number&quot; step=&quot;any&quot;&gt;
+&lt;label for=&quot;second&quot;&gt;Second number&lt;/label&gt;
+&lt;input id=&quot;second&quot; type=&quot;number&quot; step=&quot;any&quot;&gt;
+&lt;output id=&quot;result&quot; for=&quot;first second&quot;&gt;Enter two numbers.&lt;/output&gt;</code></pre>
+                    </div>
+                    <div class="example-source">
+                        <p class="example-label">JavaScript · addition</p>
+                        <pre><code>const inputs = document.querySelectorAll(&#x27;input[type=&quot;number&quot;]&#x27;);
+const result = document.querySelector(&#x27;#result&#x27;);
 
-        .calculator h1{
-            border-bottom: 2px solid #0056b3;
-            padding-bottom: 5px;
-            margin-bottom: 10px;
-        }
-    </style>
-</head>
-<body>
-    <div class="calculator">
-        <h1>Addition</h1>
-        <form oninput="result1.value = num1_1.valueAsNumber + num2_1.valueAsNumber">
-            <input type="number" id="num1_1" placeholder="Enter number 1" required>
-            <input type="number" id="num2_1" placeholder="Enter number 2" required>
-            <!-- <input type="submit" value="Add"> -->
-            <output id="result1">Result: </output>
-        </form>
-    </div>
-    <div class="calculator">
-        <h1>Subtraction</h1>
-        <form oninput="result2.value = num1_2.valueAsNumber - num2_2.valueAsNumber">
-            <input type="number" id="num1_2" placeholder="Enter number 1" required>
-            <input type="number" id="num2_2" placeholder="Enter number 2" required>
-            <!-- <input type="submit" value="Subtract"> -->
-            <output id="result2">Result: </output>
-        </form>
-    </div>
-    <div class="calculator">
-        <h1>Multiplication</h1>
-        <form oninput="result3.value = num1_3.valueAsNumber * num2_3.valueAsNumber">
-            <input type="number" id="num1_3" placeholder="Enter number 1" required>
-            <input type="number" id="num2_3" placeholder="Enter number 2" required>
-            <!-- <input type="submit" value="Multiply"> -->
-            <output id="result3">Result: </output>
-        </form>
-    </div>
-    <div class="calculator">
-        <h1>Division</h1>
-        <form oninput="result4.value = num1_4.valueAsNumber / num2_4.valueAsNumber">
-            <input type="number" id="num1_4" placeholder="Enter number 1" required>
-            <input type="number" id="num2_4" placeholder="Enter number 2" required>
-            <!-- <input type="submit" value="Divide"> -->
-            <output id="result4">Result: </output>
-        </form>
-    </div>
-</body>
+inputs.forEach((input) =&gt; {
+    input.addEventListener(&#x27;input&#x27;, () =&gt; {
+        const first = inputs[0].valueAsNumber;
+        const second = inputs[1].valueAsNumber;
+        const sum = first + second;
+        result.textContent = [first, second, sum].every(Number.isFinite)
+            ? String(sum)
+            : &#x27;Enter two numbers within the supported range.&#x27;;
+    });
+});</code></pre>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    This is a minimal addition example for a separate page. The calculators above also handle invalid
+                    numbers, division by zero, and resets. Output values are not submitted as form field data.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output"
+                        >MDN output element</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

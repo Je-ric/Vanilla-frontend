@@ -1,130 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Overflow Examples</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        background-color: #f0f0f0;
-    }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Compare clipping, scrolling, and text wrapping in contained examples that fit inside the cheatsheet viewer."
+        />
+        <title>Overflow | CSS Layout Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Layout</p>
+                <h1>Overflow</h1>
+                <p class="sheet-intro">
+                    Compare clipping, scrolling, and text wrapping in contained examples that fit inside the cheatsheet
+                    viewer.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#visible">visible</a>
+                <a href="#hidden">hidden</a>
+                <a href="#scroll">scroll</a>
+                <a href="#auto">auto</a>
+                <a href="#clip">clip</a>
+                <a href="#axes">Separate axes</a>
+                <a href="#wrapping">Long text</a>
+                <a href="#notes">Common mistakes</a>
+            </nav>
+            <section id="visible" class="reference-section" aria-labelledby="visible-title">
+                <div class="section-heading">
+                    <h2 id="visible-title">overflow: visible</h2>
+                    <p>Content can paint outside the box. The box is not a scroll container.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.overflow-demo {
+    height: 112px;
+    overflow: visible;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="overflow-stage">
+                                <div class="overflow-viewport overflow-visible" data-overflow="visible">
+                                    <div class="overflow-content">
+                                        <p>This content is taller than its container.</p>
+                                        <p>
+                                            Use the scrollable examples to reach this second paragraph. In clipped
+                                            examples, the overflowing part stays out of view.
+                                        </p>
+                                        <p>End of the sample content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .container {
-        display: grid;
-        width: 200px;
-        height: 150px;
-        border: 1px solid #ccc;
-        margin: 20px;
-        padding: 10px;
-        background-color: #fff;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
+            <section id="hidden" class="reference-section" aria-labelledby="hidden-title">
+                <div class="section-heading">
+                    <h2 id="hidden-title">overflow: hidden</h2>
+                    <p>
+                        Overflowing content is clipped. Users cannot scroll it with normal scrolling controls, but
+                        scripts can change its scroll position.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.overflow-demo {
+    height: 112px;
+    overflow: hidden;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="overflow-stage">
+                                <div class="overflow-viewport overflow-hidden" data-overflow="hidden">
+                                    <div class="overflow-content">
+                                        <p>This content is taller than its container.</p>
+                                        <p>
+                                            Use the scrollable examples to reach this second paragraph. In clipped
+                                            examples, the overflowing part stays out of view.
+                                        </p>
+                                        <p>End of the sample content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .visible {
-        overflow: visible;
-    }
+            <section id="scroll" class="reference-section" aria-labelledby="scroll-title">
+                <div class="section-heading">
+                    <h2 id="scroll-title">overflow: scroll</h2>
+                    <p>
+                        Creates a scroll container. Scrollbars can be shown even when there is no overflow; their
+                        appearance depends on the operating system.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.overflow-demo {
+    height: 112px;
+    overflow: scroll;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="overflow-stage">
+                                <div
+                                    class="overflow-viewport overflow-scroll"
+                                    data-overflow="scroll"
+                                    tabindex="0"
+                                    role="region"
+                                    aria-label="scroll overflow example"
+                                >
+                                    <div class="overflow-content">
+                                        <p>This content is taller than its container.</p>
+                                        <p>
+                                            Use the scrollable examples to reach this second paragraph. In clipped
+                                            examples, the overflowing part stays out of view.
+                                        </p>
+                                        <p>End of the sample content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    Try scrolling inside the result. Keyboard users can focus the example and use the arrow keys.
+                </p>
+            </section>
 
-    .hidden {
-        overflow: hidden;
-    }
+            <section id="auto" class="reference-section" aria-labelledby="auto-title">
+                <div class="section-heading">
+                    <h2 id="auto-title">overflow: auto</h2>
+                    <p>
+                        Creates scrolling when the content overflows. Scrollbar appearance depends on the browser and
+                        operating system.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.overflow-demo {
+    height: 112px;
+    overflow: auto;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="overflow-stage">
+                                <div
+                                    class="overflow-viewport overflow-auto"
+                                    data-overflow="auto"
+                                    tabindex="0"
+                                    role="region"
+                                    aria-label="auto overflow example"
+                                >
+                                    <div class="overflow-content">
+                                        <p>This content is taller than its container.</p>
+                                        <p>
+                                            Use the scrollable examples to reach this second paragraph. In clipped
+                                            examples, the overflowing part stays out of view.
+                                        </p>
+                                        <p>End of the sample content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    Try scrolling inside the result. Keyboard users can focus the example and use the arrow keys.
+                </p>
+            </section>
 
-    .scroll {
-        overflow: scroll;
-    }
+            <section id="clip" class="reference-section" aria-labelledby="clip-title">
+                <div class="section-heading">
+                    <h2 id="clip-title">overflow: clip</h2>
+                    <p>
+                        Clips overflowing content and does not create a scroll container. Programmatic scrolling is also
+                        unavailable.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.overflow-demo {
+    height: 112px;
+    overflow: clip;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="overflow-stage">
+                                <div class="overflow-viewport overflow-clip" data-overflow="clip">
+                                    <div class="overflow-content">
+                                        <p>This content is taller than its container.</p>
+                                        <p>
+                                            Use the scrollable examples to reach this second paragraph. In clipped
+                                            examples, the overflowing part stays out of view.
+                                        </p>
+                                        <p>End of the sample content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    .auto {
-        overflow: auto;
-    }
+            <section id="axes" class="reference-section" aria-labelledby="axes-title">
+                <div class="section-heading">
+                    <h2 id="axes-title">Horizontal & Vertical Overflow</h2>
+                    <p>Use overflow-x and overflow-y when the axes need different behavior.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.horizontal {
+    overflow-x: auto;
+    white-space: nowrap;
+}
 
-    .clip {
-        overflow: clip;
-    }
+.vertical {
+    height: 112px;
+    overflow-y: auto;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p class="demo-caption">Horizontal scrolling</p>
+                            <div
+                                class="axis-horizontal"
+                                tabindex="0"
+                                role="region"
+                                aria-label="Horizontal overflow example"
+                            >
+                                This is a deliberately long single line of text. Scroll sideways to reach the end of the
+                                example.
+                            </div>
+                            <p class="demo-caption">Vertical scrolling</p>
+                            <div
+                                class="overflow-viewport axis-vertical"
+                                tabindex="0"
+                                role="region"
+                                aria-label="Vertical overflow example"
+                            >
+                                <div class="overflow-content">
+                                    <p>This content is taller than its container.</p>
+                                    <p>
+                                        Use the scrollable examples to reach this second paragraph. In clipped examples,
+                                        the overflowing part stays out of view.
+                                    </p>
+                                    <p>End of the sample content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    The axes interact: when one axis uses a scrollable value, <code>visible</code> on the other can
+                    compute to <code>auto</code>. Give the box a width or height constraint in the direction you want to
+                    demonstrate.
+                </p>
+            </section>
 
-    .no-display {
-        overflow: no-display;
-    }
+            <section id="wrapping" class="reference-section" aria-labelledby="wrapping-title">
+                <div class="section-heading">
+                    <h2 id="wrapping-title">Wrap Long Text</h2>
+                    <p>Allow long strings to wrap instead of forcing the page wider.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.long-text {
+    overflow-wrap: anywhere;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="wrapping-demo">
+                                AReallyLongUnbrokenIdentifierThatWouldOtherwiseOverflowItsContainer1234567890
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <code>overflow-wrap</code> controls line breaking; it is a different property from
+                    <code>overflow</code>. The older <code>break-word</code> value also allows emergency breaks, but
+                    differs from <code>anywhere</code> when calculating minimum content sizes.
+                </p>
+            </section>
 
-    .overlay {
-        overflow: overlay;
-    }
-
-    .break-word {
-        overflow-wrap: break-word;
-    }
-
-    .container-horizontal {
-        width: 150px;
-        overflow-x: hidden; /* Horizontal overflow hidden */
-    }
-
-    .container-vertical {
-        height: 100px;
-        overflow-y: scroll; /* Vertical overflow with scrollbar */
-    }
-</style>
-</head>
-<body>
-    <div class="container visible">
-        <h2>Overflow: Visible</h2>
-        <p>This content is visible even if it overflows the container.</p>
-    </div>
-
-    <div class="container hidden">
-        <h2>Overflow: Hidden</h2>
-        <p>This content will be hidden if it overflows the container.</p>
-    </div>
-
-    <div class="container scroll">
-        <h2>Overflow: Scroll</h2>
-        <p>This content will have a scrollbar if it overflows the container.</p>
-    </div>
-
-    <div class="container auto">
-        <h2>Overflow: Auto</h2>
-        <p>This content will have a scrollbar only if it overflows the container.</p>
-    </div>
-
-    <div class="container clip">
-        <h2>Overflow: Clip</h2>
-        <p>This content will be clipped at the boundaries of the container.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-    
-    <div class="container no-display">
-        <h2>Overflow: No Display</h2>
-        <p>This content will not be displayed if it overflows the container.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-
-    <div class="container overlay">
-        <h2>Overflow: Overlay</h2>
-        <p>This content will have an overlay scrollbar.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-
-    <div class="container break-word">
-        <h2>Overflow: Break Word</h2>
-        <p>This content will break long words to prevent overflow.</p>
-        <p>Supercalifragilisticexpialidocious</p>
-    </div>
-
-    <div class="container container-horizontal">
-        <h2>Horizontal Overflow Control</h2>
-        <p>This content will have horizontal overflow hidden.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-
-    <div class="container container-vertical">
-        <h2>Vertical Overflow Control</h2>
-        <p>This content will have vertical overflow with scrollbar.</p>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </div>
-</body>
+            <section id="notes" class="reference-section" aria-labelledby="notes-title">
+                <div class="section-heading">
+                    <h2 id="notes-title">Common Mistakes</h2>
+                    <p>Choose a supported value that matches how users should reach the content.</p>
+                </div>
+                <ul class="reference-list">
+                    <li>
+                        <code>overflow: no-display</code> is not a valid value. To remove an element from layout, use
+                        <code>display: none</code>.
+                    </li>
+                    <li>
+                        <code>overflow: overlay</code> is a legacy alias for <code>auto</code>. It does not guarantee a
+                        particular scrollbar appearance.
+                    </li>
+                    <li>
+                        Clipping content can hide information or controls. Use a scrollable region when readers need to
+                        reach the full content.
+                    </li>
+                </ul>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow"
+                        >MDN overflow</a
+                    >
+                    and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/overflow-wrap"
+                        >overflow-wrap</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

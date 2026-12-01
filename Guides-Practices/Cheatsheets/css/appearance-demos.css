@@ -1,0 +1,239 @@
+/* Preserve the original demo defaults independently of the reference UI. */
+.color-original,
+.color-original *,
+.border-original,
+.border-original * {
+    box-sizing: content-box;
+}
+
+.color-original {
+    font-family: "Times New Roman";
+    font-size: 16px;
+    line-height: normal;
+    color: #000000;
+    overflow-wrap: normal;
+}
+
+.color-original code {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.border-original {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 16px;
+    padding: 12px;
+    background-color: #f0f0f0;
+    color: #000000;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: normal;
+}
+
+/* Original demo declarations, scoped to their reference examples. */
+.color-original img {
+    width: 100px;
+    height: 100px;
+    margin-left: 100px;
+}
+
+.color-original .img1 {
+    box-shadow: 20px 7px 5px red;
+}
+
+.color-original .img2 {
+    filter: drop-shadow(20px 7px 5px red);
+}
+
+.color-original .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.color-original .box-shadow {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.color-original .gradient-bg {
+    background: linear-gradient(to right, #ff0000, #0000ff);
+}
+
+.color-original .border-gradient {
+    padding: 12px;
+    border-radius: 10px;
+    border: 4px solid;
+    border-image: linear-gradient(to right, #00c6ff, #0072ff) 1;
+    background-color: #fff;
+}
+
+.border-original .radius-box {
+    background-color: #007bff;
+}
+
+.border-original .radius-box,
+.border-original .style-box {
+    width: 100px;
+    height: 100px;
+    border: 12px solid #007bff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 10px;
+}
+
+.border-original .outer {
+    width: 200px;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+    transition:
+        border-color 0.3s ease-in-out,
+        border-radius 0.3s ease-in-out;
+}
+
+.border-original .outer span {
+    display: block;
+    font-weight: bold;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.border-original .outer:hover {
+    border-color: red;
+    border-radius: 15px;
+    transition:
+        border-color 0.3s ease-in-out,
+        border-radius 0.3s ease-in-out;
+}
+
+.border-original .outer:hover .radius-box {
+    border-color: red;
+    background-color: red;
+    transition:
+        border-color 0.3s ease-in-out,
+        background-color 0.3s ease-in-out;
+}
+
+.border-original .outer:hover .style-box {
+    border-color: red;
+    transition: border-color 0.3s ease-in-out;
+}
+
+/* Supporting layout and new examples. These do not target the original tiles. */
+.color-format-row,
+.transparency-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 20px;
+}
+.color-format-row > div {
+    min-width: 0;
+}
+.color-format-row code {
+    overflow-wrap: anywhere;
+}
+.color-chip {
+    height: 60px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+}
+.color-hex {
+    background-color: #0072ff;
+}
+.color-rgb {
+    background-color: rgb(0 114 255);
+}
+.color-hsl {
+    background-color: hsl(213.18 100% 50%);
+}
+.opacity-whole,
+.opacity-background {
+    padding: 16px;
+    color: #000000;
+    border-radius: 5px;
+}
+.opacity-whole {
+    background-color: #0072ff;
+    opacity: 0.5;
+}
+.opacity-background {
+    background-color: rgb(0 114 255 / 50%);
+}
+.type-weight-normal {
+    font-weight: 400;
+}
+.type-weight-bold {
+    font-weight: 700;
+}
+.type-properties {
+    font:
+        italic 700 1rem/1.8 Arial,
+        sans-serif;
+    letter-spacing: 0.02em;
+}
+.shadow-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+.original-shadow-panel {
+    min-width: 0;
+    padding: 16px 16px 40px;
+    border: 1px solid var(--sheet-border);
+    border-radius: 6px;
+}
+.original-shadow-panel h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+.border-basics-example {
+    padding: 16px;
+    border: 3px solid #007bff;
+}
+.per-side-example {
+    padding: 16px;
+    border-top: 4px solid #007bff;
+    border-right: 4px dashed #007bff;
+    border-bottom: 4px double #007bff;
+    border-left: 4px dotted #007bff;
+}
+.outline-example {
+    padding: 12px;
+    border: 2px solid #007bff;
+    border-radius: 0;
+    background: #ffffff;
+    color: #333333;
+    font: inherit;
+}
+.outline-example:focus-visible {
+    outline: 2px dashed #333;
+    outline-offset: 4px;
+}
+.appearance-source {
+    margin-top: 16px;
+    border: 1px solid var(--sheet-border);
+    border-radius: 6px;
+}
+.appearance-source summary {
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.appearance-source summary:focus-visible {
+    outline: 2px solid var(--sheet-accent);
+    outline-offset: 3px;
+}
+.appearance-source pre {
+    margin: 0;
+    padding: 16px;
+    background: var(--sheet-surface);
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+}

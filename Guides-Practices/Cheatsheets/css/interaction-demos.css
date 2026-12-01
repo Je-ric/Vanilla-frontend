@@ -1,0 +1,287 @@
+/* Preserve the original demo defaults independently of the reference UI. */
+.cursor-original,
+.cursor-original *,
+.transform-original,
+.transform-original * {
+    box-sizing: content-box;
+}
+.cursor-original,
+.transform-original {
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: normal;
+}
+.cursor-original {
+    padding: 16px;
+    background: #f0f0f0;
+}
+.transform-original {
+    padding: 16px;
+    background: #f4f4f4;
+}
+
+.cursor-original .cursor-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.cursor-original .cursor-container:hover {
+    background-color: red;
+    color: white;
+}
+
+.transform-original .box {
+    width: 100px;
+    height: 100px;
+    background-color: #007bff;
+    color: white;
+    font-size: 17px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.transform-original .code {
+    font-size: 12px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.transform-original .box:hover {
+    transform: rotate(45deg);
+    background-color: red;
+}
+
+.transform-original .rotate-left:hover {
+    transform: rotate(-45deg);
+}
+
+.transform-original .rotateX:hover {
+    transform: rotateX(45deg);
+}
+
+.transform-original .rotateY:hover {
+    transform: rotateY(45deg);
+}
+
+.transform-original .rotateZ:hover {
+    transform: rotateZ(90deg);
+}
+
+.transform-original .rotate3d:hover {
+    transform: rotate3d(1, 1, 1, 45deg);
+}
+
+.transform-original .translate:hover {
+    transform: translate(50px, 50px);
+}
+
+.transform-original .translate1:hover {
+    transform: translate(-50px, 50px);
+}
+
+.transform-original .translate2:hover {
+    transform: translate(50px, -50px);
+}
+
+.transform-original .translate3:hover {
+    transform: translate(-50px, -50px);
+}
+
+.transform-original .translateX:hover {
+    transform: translateX(100px);
+}
+
+.transform-original .translateX1:hover {
+    transform: translateX(-100px);
+}
+
+.transform-original .translateY:hover {
+    transform: translateY(100px);
+}
+
+.transform-original .translateY1:hover {
+    transform: translateY(-100px);
+}
+
+.transform-original .scale:hover {
+    transform: scale(0.5);
+}
+
+.transform-original .scale1:hover {
+    transform: scale(-0.5);
+}
+
+.transform-original .scale2:hover {
+    transform: scale(1.5);
+}
+
+.transform-original .scale3:hover {
+    transform: scale(-1.5);
+}
+
+.transform-original .scaleX:hover {
+    transform: scaleX(0.5);
+}
+
+.transform-original .scaleX1:hover {
+    transform: scaleX(-0.5);
+}
+
+.transform-original .scaleX2:hover {
+    transform: scaleX(1.5);
+}
+
+.transform-original .scaleX3:hover {
+    transform: scaleX(-1.5);
+}
+
+.transform-original .scaleY:hover {
+    transform: scaleY(0.5);
+}
+
+.transform-original .scaleY1:hover {
+    transform: scaleY(-0.5);
+}
+
+.transform-original .scaleY2:hover {
+    transform: scaleY(1.5);
+}
+
+.transform-original .scaleY3:hover {
+    transform: scaleY(-1.5);
+}
+
+.transform-original .skew:hover {
+    transform: skew(30deg, 20deg);
+}
+
+.transform-original .skew1:hover {
+    transform: skew(-30deg, -20deg);
+}
+
+.transform-original .skewX:hover {
+    transform: skewX(45deg);
+}
+
+.transform-original .skewX1:hover {
+    transform: skewX(-45deg);
+}
+
+.transform-original .skewY:hover {
+    transform: skewY(45deg);
+}
+
+.transform-original .skewY1:hover {
+    transform: skewY(-45deg);
+}
+
+/* Layout outside the original effects. */
+.cursor-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+}
+.cursor-item {
+    min-width: 0;
+}
+.cursor-syntax {
+    display: block;
+    margin-top: 10px;
+    color: #333;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.transform-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 24px;
+}
+.transform-item {
+    min-width: 0;
+}
+.transform-stage {
+    max-width: 100%;
+    overflow: auto;
+    border: 1px dashed #a9adb4;
+    border-radius: 5px;
+}
+.transform-canvas {
+    min-width: 320px;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.transform-stage:focus-visible {
+    outline: 2px solid var(--sheet-accent);
+    outline-offset: 3px;
+}
+.transform-original .code {
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+.origin-stage,
+.order-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 32px;
+    border: 1px dashed #a9adb4;
+}
+.origin-shape,
+.order-shape {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #007bff;
+    color: white;
+    font-size: 17px;
+    border-radius: 5px;
+}
+.origin-center {
+    transform: rotate(30deg);
+    transform-origin: center;
+}
+.origin-corner {
+    transform: rotate(30deg);
+    transform-origin: top left;
+}
+.order-first {
+    transform: translateX(40px) rotate(30deg);
+}
+.order-second {
+    transform: rotate(30deg) translateX(40px);
+}
+.interaction-source {
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--sheet-surface);
+    border-radius: 5px;
+}
+.interaction-source pre {
+    margin: 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.interaction-list {
+    padding-left: 20px;
+}
+.interaction-list li {
+    margin-bottom: 12px;
+}

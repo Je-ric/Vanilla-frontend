@@ -1,61 +1,462 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>JJDC</title>
-  </head>
-  <body>
-    <h1>Heading 1</h1>
-    <h2>Heading 2</h2>
-    <h3>Heading 3</h3>
-    <h4>Heading 4</h4>
-    <h5>Heading 5</h5>
-    <h6>Heading 6</h6>
-    <!-- --------------------- -->
-    <p>This is paragraph</p>
-    <!-- --------------------- -->
-    <ul>
-      <li>List item 1</li>
-      <li>List item 2</li>
-      <li>List item 3</li>
-    </ul>
-    <!-- --------------------- -->
-    <ol>
-      <li>Ordered list item 1</li>
-      <li>Ordered list item 2</li>
-      <li>Ordered list item 3</li>
-    </ol>
-    <!-- --------------------- -->
-    <br /><a href="https://example.com">This is a link</a>
-    <!-- --------------------- -->
-    <br /><u>This text is underlined.</u>
-    <!-- --------------------- -->
-    <br /><b>This text is bold.</b>
-    <!-- --------------------- -->
-    <br /><em>This text is emphasized.</em>
-    <!-- --------------------- -->
-    <br /><strong>This text is strongly emphasized.</strong>
-    <!-- --------------------- -->
-    <br />
-    <pre>This is preformatted text.</pre>
-    <!-- --------------------- -->
-    <br />
-    <blockquote>This is a blockquote.</blockquote>
-    <!-- --------------------- -->
-    <br /><code>This is a code snippet.</code>
-    <!-- --------------------- -->
-    <br /><sup>This is superscripted text.</sup>
-    <!-- --------------------- -->
-    <br /><sub>This is subscripted text.</sub>
-    <!-- --------------------- -->
-    <br /><abbr title="World Health Organization">WHO</abbr>
-    <!-- --------------------- -->
-    <br /><del>This text has been deleted.</del>
-    <!-- --------------------- -->
-    <br /><ins>This text has been inserted.</ins>
-    <!-- --------------------- -->
-    <br /><s>This text is strikethrough.</s>
-    <!-- --------------------- -->
-    <br /><mark>This text is marked.</mark>
-    <!-- --------------------- -->
-  </body>
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A practical reference for text structure, meaning, and formatting. Compare the HTML with its rendered result."
+        />
+        <title>Text | HTML &amp; Forms Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">HTML &amp; Forms</p>
+                <h1>Text</h1>
+                <p class="sheet-intro">
+                    A practical reference for text structure, meaning, and formatting. Compare the HTML with its
+                    rendered result.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#headings">Headings</a>
+                <a href="#paragraphs">Paragraphs & Breaks</a>
+                <a href="#emphasis">Meaning & Emphasis</a>
+                <a href="#edits">Edits & Annotations</a>
+                <a href="#lists">Lists</a>
+                <a href="#links">Links</a>
+                <a href="#quotes">Quotations & Citations</a>
+                <a href="#code">Code & Keyboard Text</a>
+                <a href="#notation">Abbreviations & Notation</a>
+                <a href="#dates">Dates & Contact Details</a>
+                <a href="#special-characters">Special Characters</a>
+                <a href="#text-direction">Language & Direction</a>
+            </nav>
+            <section id="headings" class="reference-section" aria-labelledby="headings-title">
+                <div class="section-heading">
+                    <h2 id="headings-title">Headings</h2>
+                    <p>Use heading levels to express a page outline, from the page title to nested subsections.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;h4&gt;Heading 4&lt;/h4&gt;
+&lt;h5&gt;Heading 5&lt;/h5&gt;
+&lt;h6&gt;Heading 6&lt;/h6&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <iframe
+                                class="heading-preview"
+                                title="Examples of HTML heading levels one through six"
+                                srcdoc='&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;&lt;title&gt;Heading level examples&lt;/title&gt;&lt;link rel="stylesheet" href="css/reference-sheet.css"&gt;&lt;/head&gt;&lt;body class="heading-demo"&gt;&lt;h1&gt;Heading 1&lt;/h1&gt;
+&lt;h2&gt;Heading 2&lt;/h2&gt;
+&lt;h3&gt;Heading 3&lt;/h3&gt;
+&lt;h4&gt;Heading 4&lt;/h4&gt;
+&lt;h5&gt;Heading 5&lt;/h5&gt;
+&lt;h6&gt;Heading 6&lt;/h6&gt;&lt;/body&gt;&lt;/html&gt;'
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Choose a level for its meaning. Use CSS to change its appearance.
+                </p>
+            </section>
+
+            <section id="paragraphs" class="reference-section" aria-labelledby="paragraphs-title">
+                <div class="section-heading">
+                    <h2 id="paragraphs-title">Paragraphs & Breaks</h2>
+                    <p>
+                        Separate ideas into paragraphs. Use a line break where the content requires one and a thematic
+                        break when the topic changes.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;I am learning HTML.
+   Extra spaces normally collapse.&lt;/p&gt;
+&lt;p&gt;Delivery address:&lt;br&gt;12 Sample Street&lt;br&gt;Manila&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;A new topic begins here.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>I am learning HTML. Extra spaces normally collapse.</p>
+                            <p>Delivery address:<br />12 Sample Street<br />Manila</p>
+                            <hr />
+                            <p>A new topic begins here.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Use CSS spacing for layout. Repeated <code>&lt;br&gt;</code> elements are
+                    not a spacing system.
+                </p>
+            </section>
+
+            <section id="emphasis" class="reference-section" aria-labelledby="emphasis-title">
+                <div class="section-heading">
+                    <h2 id="emphasis-title">Meaning & Emphasis</h2>
+                    <p>Importance, emphasis, and visual attention have different meanings.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;&lt;strong&gt;Important:&lt;/strong&gt; save your work.&lt;/p&gt;
+&lt;p&gt;I &lt;em&gt;really&lt;/em&gt; enjoy building websites.&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Keyword:&lt;/b&gt; semantic HTML.&lt;/p&gt;
+&lt;p&gt;The term &lt;i&gt;de facto&lt;/i&gt; is Latin.&lt;/p&gt;
+&lt;p&gt;Find the &lt;mark&gt;highlighted phrase&lt;/mark&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Example only. Terms may apply.&lt;/small&gt;&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p><strong>Important:</strong> save your work.</p>
+                            <p>I <em>really</em> enjoy building websites.</p>
+                            <p><b>Keyword:</b> semantic HTML.</p>
+                            <p>The term <i>de facto</i> is Latin.</p>
+                            <p>Find the <mark>highlighted phrase</mark>.</p>
+                            <p><small>Example only. Terms may apply.</small></p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> <code>strong</code> means importance; <code>em</code> means stress
+                    emphasis. <code>b</code> and <code>i</code> have other text-level meanings.
+                </p>
+            </section>
+
+            <section id="edits" class="reference-section" aria-labelledby="edits-title">
+                <div class="section-heading">
+                    <h2 id="edits-title">Edits & Annotations</h2>
+                    <p>Show revisions, outdated information, and non-textual annotations with the right element.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;Price: &lt;del&gt;₱500&lt;/del&gt; &lt;ins&gt;₱400&lt;/ins&gt;&lt;/p&gt;
+&lt;p&gt;&lt;s&gt;Registration is open.&lt;/s&gt; Registration has closed.&lt;/p&gt;
+&lt;p&gt;Please check the spelling of &lt;u&gt;recieve&lt;/u&gt;.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>Price: <del>₱500</del> <ins>₱400</ins></p>
+                            <p><s>Registration is open.</s> Registration has closed.</p>
+                            <p>Please check the spelling of <u>recieve</u>.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> <code>del</code> and <code>ins</code> describe edits.
+                    <code>s</code> marks information no longer accurate. Avoid underlining ordinary text where it could
+                    be mistaken for a link.
+                </p>
+            </section>
+
+            <section id="lists" class="reference-section" aria-labelledby="lists-title">
+                <div class="section-heading">
+                    <h2 id="lists-title">Lists</h2>
+                    <p>Use bullets for a collection, numbers for steps, and a description list for terms.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+    &lt;li&gt;Write your markup.&lt;/li&gt;
+    &lt;li&gt;Save and refresh.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;Describes content structure and meaning.&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Controls presentation.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                            </ul>
+                            <ol>
+                                <li>Write your markup.</li>
+                                <li>Save and refresh.</li>
+                            </ol>
+                            <dl>
+                                <dt>HTML</dt>
+                                <dd>Describes content structure and meaning.</dd>
+                                <dt>CSS</dt>
+                                <dd>Controls presentation.</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Put nested lists inside a parent <code>li</code>. A description list uses
+                    <code>dt</code> and <code>dd</code>, not <code>li</code>.
+                </p>
+            </section>
+
+            <section id="links" class="reference-section" aria-labelledby="links-title">
+                <div class="section-heading">
+                    <h2 id="links-title">Links</h2>
+                    <p>Write link text that makes its destination clear. Links navigate; buttons perform actions.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;&lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/HTML&quot;&gt;Read the HTML reference&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;#special-characters&quot;&gt;Jump to special characters&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;mailto:hello@example.com&quot;&gt;Email the author&lt;/a&gt;&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>
+                                <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">Read the HTML reference</a>
+                            </p>
+                            <p><a href="#special-characters">Jump to special characters</a></p>
+                            <p><a href="mailto:hello@example.com">Email the author</a></p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> A fragment such as <code>#special-characters</code> must match an element
+                    ID. Use relative file paths when linking to another local page.
+                </p>
+            </section>
+
+            <section id="quotes" class="reference-section" aria-labelledby="quotes-title">
+                <div class="section-heading">
+                    <h2 id="quotes-title">Quotations & Citations</h2>
+                    <p>
+                        Use a blockquote for an extended quotation, q for an inline quotation, and cite for the title of
+                        a work.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;figure&gt;
+    &lt;blockquote&gt;
+        &lt;p&gt;The garden was quiet after the rain.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;A sample line from &lt;cite&gt;The Morning Journal&lt;/cite&gt;, a fictional work.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Alex said, &lt;q&gt;Let us build a page.&lt;/q&gt;&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <figure>
+                                <blockquote>
+                                    <p>The garden was quiet after the rain.</p>
+                                </blockquote>
+                                <figcaption>
+                                    A sample line from <cite>The Morning Journal</cite>, a fictional work.
+                                </figcaption>
+                            </figure>
+                            <p>Alex said, <q>Let us build a page.</q></p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> <code>cite</code> identifies a work title, rather than a person. A
+                    <code>cite</code> attribute on a quotation supplies a source URL; it does not display attribution.
+                </p>
+            </section>
+
+            <section id="code" class="reference-section" aria-labelledby="code-title">
+                <div class="section-heading">
+                    <h2 id="code-title">Code & Keyboard Text</h2>
+                    <p>Use inline code for code fragments and preformatted blocks when whitespace is significant.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;Call &lt;code&gt;document.querySelector()&lt;/code&gt; to find an element.&lt;/p&gt;
+&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+&lt;p&gt;Example program output: &lt;samp&gt;File saved.&lt;/samp&gt;&lt;/p&gt;
+&lt;p&gt;Let &lt;var&gt;x&lt;/var&gt; represent the width.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&amp;lt;p&amp;gt;Hello, world!&amp;lt;/p&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>Call <code>document.querySelector()</code> to find an element.</p>
+                            <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>
+                            <p>Example program output: <samp>File saved.</samp></p>
+                            <p>Let <var>x</var> represent the width.</p>
+                            <pre><code>&lt;p&gt;Hello, world!&lt;/p&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Escape markup inside code examples. <code>pre</code> preserves spaces and
+                    line breaks; it does not automatically escape HTML.
+                </p>
+            </section>
+
+            <section id="notation" class="reference-section" aria-labelledby="notation-title">
+                <div class="section-heading">
+                    <h2 id="notation-title">Abbreviations & Notation</h2>
+                    <p>
+                        Expand unfamiliar abbreviations in the surrounding text and use subscript or superscript where
+                        the content calls for it.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;HyperText Markup Language (&lt;abbr title=&quot;HyperText Markup Language&quot;&gt;HTML&lt;/abbr&gt;) structures web pages.&lt;/p&gt;
+&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O.&lt;/p&gt;
+&lt;p&gt;A square has area &lt;var&gt;x&lt;/var&gt;&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>
+                                HyperText Markup Language (<abbr title="HyperText Markup Language">HTML</abbr>)
+                                structures web pages.
+                            </p>
+                            <p>Water is H<sub>2</sub>O.</p>
+                            <p>A square has area <var>x</var><sup>2</sup>.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Do not rely on an abbreviation tooltip alone: touch and keyboard users
+                    may not discover it.
+                </p>
+            </section>
+
+            <section id="dates" class="reference-section" aria-labelledby="dates-title">
+                <div class="section-heading">
+                    <h2 id="dates-title">Dates & Contact Details</h2>
+                    <p>
+                        Give dates a machine-readable value and use address for contact details associated with the page
+                        or article.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;Workshop: &lt;time datetime=&quot;2027-01-15T09:00:00+08:00&quot;&gt;15 January 2027, 9 AM (Philippine time)&lt;/time&gt;&lt;/p&gt;
+&lt;address&gt;
+    Written by Alex.&lt;br&gt;
+    &lt;a href=&quot;mailto:hello@example.com&quot;&gt;hello@example.com&lt;/a&gt;
+&lt;/address&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>
+                                Workshop:
+                                <time datetime="2027-01-15T09:00:00+08:00"
+                                    >15 January 2027, 9 AM (Philippine time)</time
+                                >
+                            </p>
+                            <address>
+                                Written by Alex.<br />
+                                <a href="mailto:hello@example.com">hello@example.com</a>
+                            </address>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> The visible date can be friendly; the <code>datetime</code> value must
+                    use a supported machine-readable format.
+                </p>
+            </section>
+
+            <section id="special-characters" class="reference-section" aria-labelledby="special-characters-title">
+                <div class="section-heading">
+                    <h2 id="special-characters-title">Special Characters</h2>
+                    <p>Character references let you display reserved characters as text.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p&gt;&amp;lt;button&amp;gt; is an HTML tag.&lt;/p&gt;
+&lt;p&gt;HTML &amp;amp; CSS work together.&lt;/p&gt;
+&lt;p&gt;&amp;copy; 2027 Example Studio&lt;/p&gt;
+&lt;p&gt;Keep these words&amp;nbsp;together.&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p>&lt;button&gt; is an HTML tag.</p>
+                            <p>HTML &amp; CSS work together.</p>
+                            <p>&copy; 2027 Example Studio</p>
+                            <p>Keep these words&nbsp;together.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Use <code>&amp;lt;</code> for &lt;, <code>&amp;gt;</code> for &gt;, and
+                    <code>&amp;amp;</code> for &amp;. Use a non-breaking space sparingly; use CSS for layout spacing.
+                </p>
+            </section>
+
+            <section id="text-direction" class="reference-section" aria-labelledby="text-direction-title">
+                <div class="section-heading">
+                    <h2 id="text-direction-title">Language & Direction</h2>
+                    <p>
+                        Declare the language of a phrase and isolate user-provided text when its direction is unknown.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">HTML</p>
+                        <pre><code>&lt;p lang=&quot;fil&quot;&gt;Magandang araw!&lt;/p&gt;
+&lt;p lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;مرحبا بالعالم&lt;/p&gt;
+&lt;p&gt;Contributor: &lt;bdi&gt;علي&lt;/bdi&gt; · 3 posts&lt;/p&gt;</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <p lang="fil">Magandang araw!</p>
+                            <p lang="ar" dir="rtl">مرحبا بالعالم</p>
+                            <p>Contributor: <bdi>علي</bdi> · 3 posts</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <strong>Remember:</strong> Set the document language on <code>&lt;html lang="en"&gt;</code>. Use
+                    <code>dir</code> for writing direction and <code>bdi</code> to isolate text direction.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Further reading:
+                    <a
+                        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Advanced_text_features"
+                        >MDN text features</a
+                    >
+                    and the
+                    <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html"
+                        >HTML text semantics reference</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

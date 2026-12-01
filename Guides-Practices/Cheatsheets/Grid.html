@@ -1,220 +1,497 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-        }
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Learn rows, columns, tracks, and item placement. Explore responsive cards and discover when a shared grid is useful."
+        />
+        <title>Grid | CSS Layout Learning Guide</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/layout-guides.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+        <script src="./js/layout-guides.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Layout</p>
+                <h1>Grid</h1>
+                <p class="sheet-intro">
+                    Learn rows, columns, tracks, and item placement. Explore responsive cards and discover when a shared
+                    grid is useful.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#basics">Start here</a>
+                <a href="#playground">Playground</a>
+                <a href="#tracks">Tracks & placement</a>
+                <a href="#comparison">Compare with Flexbox</a>
+                <a href="#recipes">Use it in a project</a>
+                <a href="#choose">Grid or Flexbox?</a>
+                <a href="#practice">Try it yourself</a>
+            </nav>
+            <section id="basics" class="reference-section" aria-labelledby="basics-title">
+                <div class="section-heading"><h2 id="basics-title">What is CSS Grid?</h2></div>
+                <p>
+                    Grid defines shared column and row tracks, then places direct children into the resulting cells. Use
+                    it when items need to line up across both dimensions or span planned areas.
+                </p>
+                <ol class="learning-steps">
+                    <li>Put <code>display: grid</code> on the parent.</li>
+                    <li>Define column and row tracks, then add a gap.</li>
+                    <li>Let items auto-place, or give an item a position or span.</li>
+                </ol>
+                <pre><code>.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}</code></pre>
+                <p class="usage-note">
+                    <code>1fr</code> shares available track space after gaps and fixed sizes are accounted for. It is
+                    not simply a percentage of the container's total width.
+                </p>
+            </section>
 
-        h1 {
-            text-align: center;
-            padding: 20px 0;
-            color: #007bff;
-        }
+            <section
+                id="playground"
+                class="reference-section layout-guide"
+                data-layout-guide="grid"
+                aria-labelledby="playground-title"
+            >
+                <div class="section-heading">
+                    <h2 id="playground-title">Try the Grid playground</h2>
+                    <p>
+                        Choose a scenario, then change one setting at a time. The preview, explanation, and layout CSS
+                        stay in sync.
+                    </p>
+                </div>
+                <div class="preset-row flex flex-wrap gap-[12px]" aria-label="Guided scenarios">
+                    <button type="button" class="preset-button" data-preset="cards" aria-pressed="false" disabled>
+                        Responsive cards</button
+                    ><button type="button" class="preset-button" data-preset="centered" aria-pressed="false" disabled>
+                        Center fixed tracks</button
+                    ><button type="button" class="preset-button" data-preset="featured" aria-pressed="false" disabled>
+                        Featured card</button
+                    ><button type="button" class="preset-button" data-preset="implicit" aria-pressed="false" disabled>
+                        Implicit rows</button
+                    ><button type="button" class="preset-button" data-reset disabled>Reset playground</button>
+                </div>
+                <p class="scenario-note" data-scenario>Start with the defaults and change one property.</p>
+                <fieldset class="lab-controls" disabled>
+                    <legend>Layout controls</legend>
+                    <div class="lab-control-grid">
+                        <div class="lab-control">
+                            <label for="grid-mode">Column sizing</label
+                            ><select id="grid-mode" data-control="mode" aria-describedby="grid-mode-hint">
+                                <option value="fraction" selected>Equal 1fr columns</option>
+                                <option value="fixed">Fixed 100px columns</option>
+                                <option value="responsive">Responsive auto-fit cards</option>
+                            </select>
+                            <p id="grid-mode-hint" class="control-hint">
+                                Choose shared flexible tracks, fixed tracks, or an automatic column count.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-columns"
+                                >Columns
+                                <output for="grid-columns" data-value="columns" data-unit="" aria-live="off"
+                                    >3</output
+                                ></label
+                            ><input
+                                id="grid-columns"
+                                type="range"
+                                min="1"
+                                max="6"
+                                value="3"
+                                data-control="columns"
+                                aria-describedby="grid-columns-hint"
+                            />
+                            <p id="grid-columns-hint" class="control-hint">
+                                Sets the explicit count. Auto-fit chooses its own count.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-rows"
+                                >Explicit rows
+                                <output for="grid-rows" data-value="rows" data-unit="" aria-live="off">2</output></label
+                            ><input
+                                id="grid-rows"
+                                type="range"
+                                min="1"
+                                max="4"
+                                value="2"
+                                data-control="rows"
+                                aria-describedby="grid-rows-hint"
+                            />
+                            <p id="grid-rows-hint" class="control-hint">
+                                Each row is 72px. Extra items can create implicit rows.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-count"
+                                >Items
+                                <output for="grid-count" data-value="count" data-unit="" aria-live="off"
+                                    >6</output
+                                ></label
+                            ><input
+                                id="grid-count"
+                                type="range"
+                                min="1"
+                                max="12"
+                                value="6"
+                                data-control="count"
+                                aria-describedby="grid-count-hint"
+                            />
+                            <p id="grid-count-hint" class="control-hint">
+                                Add more items to see auto-placement and implicit tracks.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-gap"
+                                >Gap
+                                <output for="grid-gap" data-value="gap" data-unit="px" aria-live="off"
+                                    >12px</output
+                                ></label
+                            ><input
+                                id="grid-gap"
+                                type="range"
+                                min="0"
+                                max="24"
+                                value="12"
+                                data-control="gap"
+                                aria-describedby="grid-gap-hint"
+                            />
+                            <p id="grid-gap-hint" class="control-hint">
+                                Space between tracks, rather than inside items.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-width"
+                                >Container width
+                                <output for="grid-width" data-value="width" data-unit="%" aria-live="off"
+                                    >100%</output
+                                ></label
+                            ><input
+                                id="grid-width"
+                                type="range"
+                                min="50"
+                                max="100"
+                                value="100"
+                                data-control="width"
+                                aria-describedby="grid-width-hint"
+                            />
+                            <p id="grid-width-hint" class="control-hint">
+                                Use responsive mode and narrow the container to change its column count.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-justify">Justify tracks</label
+                            ><select id="grid-justify" data-control="justify" aria-describedby="grid-justify-hint">
+                                <option value="start" selected>start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                                <option value="space-between">space-between</option>
+                            </select>
+                            <p id="grid-justify-hint" class="control-hint">
+                                Moves the column group when tracks leave horizontal free space.
+                            </p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-align">Align items</label
+                            ><select id="grid-align" data-control="align" aria-describedby="grid-align-hint">
+                                <option value="stretch" selected>stretch</option>
+                                <option value="start">start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                            </select>
+                            <p id="grid-align-hint" class="control-hint">Aligns each item inside its grid area.</p>
+                        </div>
+                        <div class="lab-control">
+                            <label for="grid-content">Align tracks</label
+                            ><select id="grid-content" data-control="content" aria-describedby="grid-content-hint">
+                                <option value="start" selected>start</option>
+                                <option value="center">center</option>
+                                <option value="end">end</option>
+                                <option value="space-between">space-between</option>
+                            </select>
+                            <p id="grid-content-hint" class="control-hint">
+                                Moves the row group inside the container, when free vertical space remains.
+                            </p>
+                        </div>
+                        <div class="lab-control control-wide">
+                            <label class="checkbox-label" for="grid-span"
+                                ><input
+                                    id="grid-span"
+                                    type="checkbox"
+                                    data-control="span"
+                                    aria-describedby="grid-span-hint"
+                                />
+                                Make the first item span two columns</label
+                            >
+                            <p id="grid-span-hint" class="control-hint">
+                                Requires at least two fixed-count columns. Auto-fit chooses its own count, so spanning
+                                is disabled in responsive mode.
+                            </p>
+                        </div>
+                    </div>
+                </fieldset>
+                <noscript
+                    ><p class="usage-note">
+                        Enable JavaScript to change the playground controls. The explanations and static examples below
+                        remain available.
+                    </p></noscript
+                >
+                <a class="preview-jump" href="#grid-preview">Jump to the preview</a>
+                <div class="axis-legend" aria-label="Preview axes"><span>Columns →</span><span>Rows ↓</span></div>
+                <div id="grid-preview" class="lab-stage" role="region" aria-label="Grid preview" tabindex="0">
+                    <ol class="demo-grid" data-preview role="list">
+                        <li class="layout-item">1</li>
+                        <li class="layout-item">2</li>
+                        <li class="layout-item">3</li>
+                        <li class="layout-item">4</li>
+                        <li class="layout-item">5</li>
+                        <li class="layout-item">6</li>
+                    </ol>
+                </div>
+                <p class="layout-observation" data-observation role="status"></p>
+                <div class="live-code">
+                    <h3>Layout CSS for this preview</h3>
+                    <p class="hint">
+                        These rules reproduce the layout. The page stylesheet supplies the blue colors and labels.
+                    </p>
+                    <pre><code data-live-css>.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 72px);
+    grid-auto-rows: 72px;
+    gap: 12px;
+    align-items: stretch;
+}</code></pre>
+                    <details class="html-source">
+                        <summary>HTML for the current items</summary>
+                        <pre><code data-live-html>&lt;ol class=&quot;demo-grid&quot; role=&quot;list&quot;&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;1&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;2&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;3&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;4&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;5&lt;/li&gt;
+    &lt;li class=&quot;layout-item&quot;&gt;6&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                    </details>
+                </div>
+            </section>
 
-        .container {
-            display: grid;
-            grid-template-columns: repeat(4, 100px);
-            grid-template-rows: repeat(3, 100px);
-            justify-content: center;
-            align-items: center;
-            margin: 20px auto;
-            width: 80%;
-            border: 2px solid #007bff;
-            border-radius: 8px;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
+            <section id="tracks" class="reference-section" aria-labelledby="tracks-title">
+                <div class="section-heading"><h2 id="tracks-title">Read the Grid</h2></div>
+                <div class="table-scroll" role="region" aria-label="Grid vocabulary" tabindex="0">
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Term</th>
+                                <th scope="col">Meaning</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Track</th>
+                                <td>The space between two neighboring grid lines: a row or a column.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Line</th>
+                                <td>
+                                    A numbered boundary between tracks. A two-column span crosses two tracks, or three
+                                    grid lines.
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Cell / area</th>
+                                <td>
+                                    A cell is one row-column intersection. An area can cover one cell or several cells.
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Explicit grid</th>
+                                <td>Tracks defined by grid-template-columns or grid-template-rows.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Implicit grid</th>
+                                <td>Additional tracks created when items need space beyond the explicit grid.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Let one item span columns</h3>
+                <pre><code>.featured {
+    grid-column: span 2;
+}
+/* Or use grid lines: grid-column: 1 / 3; */</code></pre>
+                <p class="usage-note">
+                    A span affects placement and can push later items into another row. <code>align-items</code> aligns
+                    items inside their areas; <code>align-content</code> aligns the row tracks as a group.
+                </p>
+            </section>
 
-        .box {
-            background-color: #007bff;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 90px;
-            height: 90px;
-            font-size: 20px;
-            border-radius: 8px;
-            transition: background-color 0.3s;
-        }
+            <section id="comparison" class="reference-section" aria-labelledby="comparison-title">
+                <div class="section-heading">
+                    <h2 id="comparison-title">Shared Tracks vs. Independent Flex Lines</h2>
+                </div>
+                <p>Wrapping does not turn Flexbox into a shared column grid. Compare the third item below.</p>
+                <div class="line-comparison">
+                    <div>
+                        <h3>Flexbox: each line shares its own space</h3>
+                        <div class="comparison-flex"><span>1</span><span>2</span><span>3</span></div>
+                        <p class="hint">The last item can grow across the new line.</p>
+                    </div>
+                    <div>
+                        <h3>Grid: column tracks continue across rows</h3>
+                        <div class="comparison-grid"><span>1</span><span>2</span><span>3</span></div>
+                        <p class="hint">The last item occupies the first column of the next row.</p>
+                    </div>
+                </div>
+            </section>
 
-        .box:hover {
-            background-color: #0056b3;
-        }
+            <section id="recipes" class="reference-section" aria-labelledby="recipes-title">
+                <div class="section-heading"><h2 id="recipes-title">A Responsive Card Collection</h2></div>
+                <p>
+                    Use auto-fit to create as many card columns as can fit. The nested min() lets the minimum track
+                    shrink on a narrow container.
+                </p>
+                <pre><code>.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 12px;
+}
+.card { display: flex; flex-direction: column; }
+.card-footer { margin-top: auto; }</code></pre>
+                <div class="recipe-card-grid">
+                    <article class="recipe-card">
+                        <h3>HTML basics</h3>
+                        <p>Structure content with meaningful elements.</p>
+                        <p class="card-footer">2-minute lesson</p>
+                    </article>
+                    <article class="recipe-card">
+                        <h3>CSS layout</h3>
+                        <p>
+                            Build a responsive collection with shared columns, then use Flexbox inside each card to keep
+                            these footers aligned.
+                        </p>
+                        <p class="card-footer">4-minute lesson</p>
+                    </article>
+                    <article class="recipe-card">
+                        <h3>Practice</h3>
+                        <p>Change the available width to see the cards rearrange.</p>
+                        <p class="card-footer">3-minute exercise</p>
+                    </article>
+                </div>
+                <p class="usage-note">
+                    Grid handles the card collection. Flexbox handles each card's internal vertical flow. You can use
+                    both in the same component.
+                </p>
+            </section>
 
-        .inputs {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin: 20px auto;
-            width: 80%;
-            text-align: center;
-        }
+            <section id="choose" class="reference-section" aria-labelledby="choose-title">
+                <div class="section-heading"><h2 id="choose-title">When Should You Use Each?</h2></div>
+                <div class="table-scroll" role="region" aria-label="Choosing Grid or Flexbox" tabindex="0">
+                    <table class="reference-table">
+                        <caption>
+                            Start with the relationships your content needs. Both methods can be combined.
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Layout need</th>
+                                <th scope="col">Good starting point</th>
+                                <th scope="col">Why</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Navigation, toolbar, or button row</td>
+                                <td>Flexbox</td>
+                                <td>Items share space along a main axis.</td>
+                            </tr>
+                            <tr>
+                                <td>Avatar beside text, or a vertical content stack</td>
+                                <td>Flexbox</td>
+                                <td>Size and align a small group in one direction.</td>
+                            </tr>
+                            <tr>
+                                <td>Cards aligned in rows and columns</td>
+                                <td>Grid</td>
+                                <td>Shared tracks keep columns consistent across rows.</td>
+                            </tr>
+                            <tr>
+                                <td>Page regions or a dashboard</td>
+                                <td>Grid</td>
+                                <td>Plan placement and spans in two dimensions.</td>
+                            </tr>
+                            <tr>
+                                <td>A card collection with aligned card footers</td>
+                                <td>Grid outside, Flexbox inside</td>
+                                <td>Grid arranges the cards; Flexbox distributes each card's content.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="usage-note">
+                    These are starting points, rather than strict rules. Choose the simpler method for the relationships
+                    you need. <a href="./index.html#flexbox" target="_top">Open the other layout guide</a>.
+                </p>
+            </section>
 
-        .input-container {
-            padding: 15px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            background-color: white;
-            transition: background-color 0.3s;
-        }
-
-        .input-container:hover {
-            background-color: #f0f0f0;
-        }
-
-        input[type="number"], select {
-            padding: 8px 16px;
-            font-size: 16px;
-            width: 100%;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            transition: border-color 0.3s;
-        }
-
-        input[type="number"]:focus, select:focus {
-            border-color: #007bff;
-        }
-
-        button {
-            padding: 10px 15px;
-            font-size: 16px;
-            cursor: pointer;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            width: 100%;
-            transition: background-color 0.3s;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-
-        label {
-            font-size: 16px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .instructions {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #007bff;
-        }
-    </style>
-</head>
-<body>
-
-<h1>CSS Grid Playground</h1>
-<div class="instructions">
-    <p>Change the grid properties below and watch the grid update in real time!</p>
-</div>
-
-<div class="inputs">
-    <div class="input-container">
-        <label for="rows">Number of Rows:</label>
-        <input type="number" id="rows" min="1" value="3" oninput="changeGridTemplate('rows')">
-    </div>
-
-    <div class="input-container">
-        <label for="columns">Number of Columns:</label>
-        <input type="number" id="columns" min="1" value="4" oninput="changeGridTemplate('columns')">
-    </div>
-
-    <div class="input-container">
-        <label for="gap">Grid Gap (px):</label>
-        <input type="number" id="gap" min="0" value="10" oninput="changeGap()">
-    </div>
-</div>
-
-<div class="inputs">
-    <div class="input-container">
-        <label for="justify-content">Justify Content:</label>
-        <select id="justify-content" onchange="changeJustifyContent()">
-            <option value="center">Center</option>
-            <option value="flex-start">Start</option>
-            <option value="flex-end">End</option>
-            <option value="space-between">Space Between</option>
-            <option value="space-around">Space Around</option>
-        </select>
-    </div>
-
-    <div class="input-container">
-        <label for="align-items">Align Items:</label>
-        <select id="align-items" onchange="changeAlignItems()">
-            <option value="center">Center</option>
-            <option value="flex-start">Start</option>
-            <option value="flex-end">End</option>
-            <option value="stretch">Stretch</option>
-        </select>
-    </div>
-
-    <div class="input-container">
-        <label for="box-count">Number of Boxes:</label>
-        <input type="number" id="box-count" min="1" value="12" oninput="updateBoxCount()">
-    </div>
-</div>
-
-<div class="container" id="container">
-</div>
-
-<script>
-    // Function to update grid template based on rows and columns
-    function changeGridTemplate(property) {
-        const value = document.getElementById(property).value;
-        const container = document.querySelector('.container');
-        if (property === 'rows') {
-            container.style.gridTemplateRows = `repeat(${value}, 100px)`;
-        } else if (property === 'columns') {
-            container.style.gridTemplateColumns = `repeat(${value}, 100px)`;
-        }
-    }
-
-    // Function to change the gap between grid items
-    function changeGap() {
-        const gap = document.getElementById('gap').value;
-        const container = document.querySelector('.container');
-        container.style.gap = `${gap}px`;
-    }
-
-    // Function to change the justify content property of the grid
-    function changeJustifyContent() {
-        const justifyContent = document.getElementById('justify-content').value;
-        const container = document.querySelector('.container');
-        container.style.justifyContent = justifyContent;
-    }
-
-    // Function to change the align items property of the grid
-    function changeAlignItems() {
-        const alignItems = document.getElementById('align-items').value;
-        const container = document.querySelector('.container');
-        container.style.alignItems = alignItems;
-    }
-
-    // Function to dynamically update the number of boxes in the grid
-    function updateBoxCount() {
-        const count = document.getElementById('box-count').value;
-        const container = document.getElementById('container');
-        container.innerHTML = '';
-        for (let i = 0; i < count; i++) {
-            const box = document.createElement('div');
-            box.className = 'box';
-            box.textContent = i + 1;
-            container.appendChild(box);
-        }
-    }
-
-    // Initialize the grid with default box count
-    updateBoxCount();
-</script>
-
-</body>
+            <section id="practice" class="reference-section" aria-labelledby="practice-title">
+                <div class="section-heading"><h2 id="practice-title">Small Exercises</h2></div>
+                <ol class="learning-steps">
+                    <li>
+                        Choose <strong>Center fixed tracks</strong>. Compare start and center under Justify tracks, then
+                        switch Column sizing to Equal 1fr columns.
+                    </li>
+                    <li>
+                        Choose <strong>Implicit rows</strong>. Notice how more rows appear than you explicitly
+                        requested.
+                    </li>
+                    <li>
+                        Choose <strong>Featured card</strong>, then turn the first-item span off and on. Watch later
+                        items move.
+                    </li>
+                    <li>
+                        Choose <strong>Responsive cards</strong> and reduce Container width. The browser chooses the
+                        column count.
+                    </li>
+                </ol>
+                <details class="lesson-answer">
+                    <summary>Check your understanding: why does justify-content sometimes do nothing?</summary>
+                    <p>
+                        Equal 1fr columns usually consume the available horizontal space. There is then no free space
+                        left to distribute between or around the tracks. Fixed-width tracks make the difference easier
+                        to see.
+                    </p>
+                </details>
+                <details class="lesson-answer">
+                    <summary>Common mistake: does defining two rows limit the grid to two rows?</summary>
+                    <p>
+                        No. Auto-placement can create extra implicit rows. The playground sizes those extra rows with
+                        grid-auto-rows: 72px.
+                    </p>
+                </details>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    References:
+                    <a
+                        href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods"
+                        >MDN Grid and other layout methods</a
+                    >,
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Auto-placement"
+                        >auto-placement</a
+                    >, and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-content"
+                        >align-content</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

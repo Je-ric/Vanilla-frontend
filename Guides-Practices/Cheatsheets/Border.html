@@ -1,148 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Combined Example</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            background-color: #f0f0f0;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Explore border syntax, corner shapes, styles, and outlines. The original blue and red hover examples remain intact."
+        />
+        <title>Border | CSS Appearance Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/appearance-demos.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Appearance</p>
+                <h1>Border</h1>
+                <p class="sheet-intro">
+                    Explore border syntax, corner shapes, styles, and outlines. The original blue and red hover examples
+                    remain intact.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#basics">Border basics</a>
+                <a href="#radii">Corner radii</a>
+                <a href="#styles">Border styles</a>
+                <a href="#individual-sides">Individual sides</a>
+                <a href="#outline">Border vs. outline</a>
+                <a href="#hover-reference">Hover reference</a>
+            </nav>
+            <section id="basics" class="reference-section" aria-labelledby="basics-title">
+                <div class="section-heading">
+                    <h2 id="basics-title">Border Basics</h2>
+                    <p>Read the shorthand as width, style, and color.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.border-example {
+    border: 3px solid #007bff;
+}
+/* width | style | color */</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <div class="border-basics-example">A visible border needs a style such as solid.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <code>border</code> sets width, style, and color for all four sides. The initial style is
+                    <code>none</code>, so a width and color alone will not draw a border. Border dimensions affect the
+                    box size.
+                </p>
+            </section>
 
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        
-        .radius-box{
-            background-color: #007bff;
-        }
-        .radius-box,
-        .style-box {
-            width: 100px;
-            height: 100px;
-            border: 12px solid #007bff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 10px;    
-        }
+            <section id="radii" class="reference-section" aria-labelledby="radii-title">
+                <div class="section-heading">
+                    <h2 id="radii-title">Original Corner Radius Examples</h2>
+                    <p>Compare square corners, rounded corners, individual corners, and a circle.</p>
+                </div>
+                <p class="usage-note">
+                    Hover an original tile to see its red border and rounded wrapper. The blue fill, radii, dimensions,
+                    and 0.3s transitions are preserved.
+                </p>
+                <div class="border-original" role="group" aria-label="Original border radius examples">
+                    <div class="outer" data-original-border="0">
+                        <span>border-radius: 0;</span>
+                        <div class="radius-box"></div>
+                    </div>
+                    <div class="outer" data-original-border="1">
+                        <span>border-radius: 10px;</span>
+                        <div class="radius-box" style="border-radius: 10px"></div>
+                    </div>
+                    <div class="outer" data-original-border="2">
+                        <span>border-top-left-radius: 30px;</span>
+                        <div class="radius-box" style="border-top-left-radius: 30px"></div>
+                    </div>
+                    <div class="outer" data-original-border="3">
+                        <span>border-top-right-radius: 30px;</span>
+                        <div class="radius-box" style="border-top-right-radius: 30px"></div>
+                    </div>
+                    <div class="outer" data-original-border="4">
+                        <span>border-bottom-left-radius: 30px;</span>
+                        <div class="radius-box" style="border-bottom-left-radius: 30px"></div>
+                    </div>
+                    <div class="outer" data-original-border="5">
+                        <span>border-bottom-right-radius: 30px;</span>
+                        <div class="radius-box" style="border-bottom-right-radius: 30px"></div>
+                    </div>
+                    <div class="outer" data-original-border="6">
+                        <span>border-radius: 50%;</span>
+                        <div class="radius-box" style="border-radius: 50%"></div>
+                    </div>
+                </div>
+            </section>
 
-        .outer {
-            width: 200px;
-            margin: 10px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            text-align: center;
-            transition: border-color 0.3s ease-in-out, border-radius 0.3s ease-in-out;
-        }
+            <section id="styles" class="reference-section" aria-labelledby="styles-title">
+                <div class="section-heading">
+                    <h2 id="styles-title">Original Border Style Examples</h2>
+                    <p>All ten original style examples retain their colors and hover behavior.</p>
+                </div>
+                <div class="border-original" role="group" aria-label="Original border style examples">
+                    <div class="outer" data-original-border="7">
+                        <span>border-style: solid;</span>
+                        <div class="style-box" style="border-style: solid"></div>
+                    </div>
+                    <div class="outer" data-original-border="8">
+                        <span>border-style: dotted;</span>
+                        <div class="style-box" style="border-style: dotted"></div>
+                    </div>
+                    <div class="outer" data-original-border="9">
+                        <span>border-style: dashed;</span>
+                        <div class="style-box" style="border-style: dashed"></div>
+                    </div>
+                    <div class="outer" data-original-border="10">
+                        <span>border-style: double;</span>
+                        <div class="style-box" style="border-style: double"></div>
+                    </div>
+                    <div class="outer" data-original-border="11">
+                        <span>border-style: groove;</span>
+                        <div class="style-box" style="border-style: groove"></div>
+                    </div>
+                    <div class="outer" data-original-border="12">
+                        <span>border-style: ridge;</span>
+                        <div class="style-box" style="border-style: ridge"></div>
+                    </div>
+                    <div class="outer" data-original-border="13">
+                        <span>border-style: inset;</span>
+                        <div class="style-box" style="border-style: inset"></div>
+                    </div>
+                    <div class="outer" data-original-border="14">
+                        <span>border-style: outset;</span>
+                        <div class="style-box" style="border-style: outset"></div>
+                    </div>
+                    <div class="outer" data-original-border="15">
+                        <span>border-style: hidden;</span>
+                        <div class="style-box" style="background-color: #007bff; border-style: hidden"></div>
+                    </div>
+                    <div class="outer" data-original-border="16">
+                        <span>border-style: none;</span>
+                        <div class="style-box" style="background-color: #007bff; border-style: none"></div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    For an ordinary box, <code>none</code> and <code>hidden</code> both draw no border. They differ when
+                    borders compete in a collapsed table: <code>hidden</code> suppresses competing borders. Groove,
+                    ridge, inset, and outset create shaded edges based on the chosen border color.
+                </p>
+            </section>
 
-        .outer span {
-            display: block;
-            font-weight: bold;
-            font-size: 12px;
-            margin-bottom: 5px;
-        }
+            <section id="individual-sides" class="reference-section" aria-labelledby="individual-sides-title">
+                <div class="section-heading">
+                    <h2 id="individual-sides-title">Style Each Side</h2>
+                    <p>Combine different styles without changing the original gallery.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.per-side-example {
+    border-top: 4px solid #007bff;
+    border-right: 4px dashed #007bff;
+    border-bottom: 4px double #007bff;
+    border-left: 4px dotted #007bff;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <div class="per-side-example">
+                                    Top: solid<br />Right: dashed<br />Bottom: double<br />Left: dotted
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    Use a side-specific property when one edge needs a different treatment. Four-value border-width,
+                    border-style, and border-color shorthands follow top, right, bottom, left.
+                </p>
+            </section>
 
-        .outer:hover {
-            border-color: red; 
+            <section id="outline" class="reference-section" aria-labelledby="outline-title">
+                <div class="section-heading">
+                    <h2 id="outline-title">Border vs. Outline</h2>
+                    <p>Use keyboard focus to see the outline around this new example.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.outline-example {
+    border: 2px solid #007bff;
+}
+.outline-example:focus-visible {
+    outline: 2px dashed #333;
+    outline-offset: 4px;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <button type="button" class="outline-example">Focus this example with Tab</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    A border takes part in the box model. An outline is drawn outside the border without changing layout
+                    size. Keep a visible focus indicator on interactive elements.
+                </p>
+            </section>
+
+            <section id="hover-reference" class="reference-section" aria-labelledby="hover-reference-title">
+                <div class="section-heading">
+                    <h2 id="hover-reference-title">Original Hover Rules</h2>
+                    <p>Inspect the existing red hover effects without replacing their timing or colors.</p>
+                </div>
+                <details class="appearance-source">
+                    <summary>Show the existing hover CSS</summary>
+                    <pre><code>.outer:hover {
+            border-color: red;
             border-radius: 15px;
             transition: border-color 0.3s ease-in-out, border-radius 0.3s ease-in-out;
         }
-
-        .outer:hover .radius-box{
+.outer:hover .radius-box {
             border-color: red;
             background-color: red;
             transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
         }
-
-        .outer:hover .style-box{
+.outer:hover .style-box {
             border-color: red;
             transition: border-color 0.3s ease-in-out;
-        }
-
-    </style>
-</head>
-<body>
-    <div class="container">
-        <div class="outer">
-            <span>border-radius: 0;</span>
-            <div class="radius-box"></div>
-        </div>
-        <div class="outer">
-            <span>border-radius: 10px;</span>
-            <div class="radius-box" style=" border-radius: 10px;"></div>
-        </div>
-        <div class="outer">
-            <span>border-top-left-radius: 30px;</span>
-            <div class="radius-box" style=" border-top-left-radius: 30px;"></div>
-        </div>
-        <div class="outer">
-            <span>border-top-right-radius: 30px;</span>
-            <div class="radius-box" style=" border-top-right-radius: 30px;"></div>
-        </div>
-        <div class="outer">
-            <span>border-bottom-left-radius: 30px;</span>
-            <div class="radius-box" style=" border-bottom-left-radius: 30px;"></div>
-        </div>
-        <div class="outer">
-            <span>border-bottom-right-radius: 30px;</span>
-            <div class="radius-box" style=" border-bottom-right-radius: 30px;"></div>
-        </div>
-        <div class="outer">
-            <span>border-radius: 50%;</span>
-            <div class="radius-box" style=" border-radius: 50%;"></div>
-        </div>  
-
-        <div class="outer">
-            <span>border-style: solid;</span>
-            <div class="style-box" style="border-style: solid;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: dotted;</span>
-            <div class="style-box" style="border-style: dotted;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: dashed;</span>
-            <div class="style-box" style="border-style: dashed;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: double;</span>
-            <div class="style-box" style="border-style: double;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: groove;</span>
-            <div class="style-box" style="border-style: groove;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: ridge;</span>
-            <div class="style-box" style="border-style: ridge;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: inset;</span>
-            <div class="style-box" style="border-style: inset;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: outset;</span>
-            <div class="style-box" style="border-style: outset;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: hidden;</span>
-            <div class="style-box" style="background-color: #007bff; border-style: hidden;"></div>
-        </div>
-        <div class="outer">
-            <span>border-style: none;</span>
-            <div class="style-box" style="background-color: #007bff; border-style: none;"></div>
-        </div>
-    </div>
-</body>
+        }</code></pre>
+                </details>
+                <p class="usage-note">
+                    The original transition rules are kept as written. In particular, the inner boxes define their
+                    transitions on hover, so the return to their default state retains the original behavior.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    References:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-style"
+                        >MDN border-style</a
+                    >
+                    and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/outline">outline</a>.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

@@ -1,0 +1,312 @@
+/* Rebuild in this folder:
+   npx @tailwindcss/cli@4.1.17 -i ./cheatsheets.input.css -o ../cheatsheets.css --minify
+   Utilities only: no Tailwind reset is applied to the reference interface. */
+@tailwind utilities source(none);
+@source "../../index.html";
+
+:root {
+    font-family: Arial, sans-serif;
+    color: #333333;
+    background: #ffffff;
+    line-height: 1.5;
+    --border-color: #dddddd;
+    --muted-color: #60646c;
+    --surface-color: #f7f7f7;
+    --accent-color: #0056b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+a {
+    color: var(--accent-color);
+    text-underline-offset: 3px;
+}
+button,
+input {
+    font: inherit;
+}
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.app-header {
+    min-height: 64px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+.brand {
+    color: #222222;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.header-description {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+.app-layout {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+}
+.sidebar {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 16px;
+    border-right: 1px solid var(--border-color);
+    background: var(--surface-color);
+}
+.search-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+#topic-search {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+    background: #ffffff;
+    color: inherit;
+}
+.search-status {
+    margin: 8px 0 20px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+.topic-group {
+    margin: 24px 0 0;
+}
+.topic-group h2 {
+    margin: 0 8px 8px;
+    color: var(--muted-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.topic-group ul,
+.topic-directory ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.topic-link {
+    display: block;
+    padding: 8px 12px;
+    min-height: 40px;
+    border-left: 3px solid transparent;
+    border-radius: 0 5px 5px 0;
+    color: #333333;
+    font-size: 14px;
+    text-decoration: none;
+}
+.topic-link:hover {
+    background: #e9ebee;
+}
+.topic-link[aria-current="page"] {
+    background: #e7eef7;
+    border-left-color: var(--accent-color);
+    color: #00458f;
+    font-weight: 700;
+}
+.workspace {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.workspace-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+.topic-heading {
+    flex: 1;
+}
+.topic-category {
+    margin: 0 0 4px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+#topic-title {
+    margin: 0;
+    color: #222222;
+    font-size: 24px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.standalone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 0;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.overview {
+    overflow-y: auto;
+    padding: 24px;
+}
+.overview > h2 {
+    margin: 0 0 12px;
+    color: #222222;
+    font-size: 24px;
+    line-height: 1.3;
+}
+.overview > p {
+    max-width: 720px;
+    margin: 0 0 12px;
+}
+.overview-note {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+#route-message {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--surface-color);
+}
+.topic-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+.topic-directory h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+.topic-directory li {
+    margin-bottom: 16px;
+}
+.topic-directory a {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+.topic-directory p {
+    margin: 4px 0 0;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+.viewer {
+    min-height: 0;
+}
+.viewer iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+}
+.empty-state {
+    font-size: 14px;
+}
+.menu-toggle {
+    display: none;
+    min-height: 40px;
+    margin-left: auto;
+    padding: 8px 12px;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.menu-toggle:hover {
+    background: var(--surface-color);
+}
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    padding: 8px 12px;
+    transform: translateY(-160%);
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+}
+.skip-link:focus {
+    transform: translateY(0);
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 800px) {
+    .app-header {
+        padding: 12px 16px;
+    }
+    .header-description {
+        display: none;
+    }
+    .app-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+    .sidebar {
+        max-height: 45vh;
+        max-height: 45dvh;
+        border-right: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+    .js .sidebar {
+        display: none;
+    }
+    .js .sidebar.is-open {
+        display: block;
+    }
+    .js .menu-toggle {
+        display: block;
+    }
+    .workspace {
+        grid-row: 2;
+    }
+    .workspace-header {
+        padding: 12px 16px;
+    }
+    #topic-title,
+    .overview > h2 {
+        font-size: 20px;
+    }
+    .overview {
+        padding: 20px 16px;
+    }
+    .topic-heading {
+        flex-basis: 100%;
+    }
+    .standalone-link {
+        min-height: 32px;
+        padding: 0;
+    }
+}

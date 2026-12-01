@@ -1,0 +1,677 @@
+/* Rebuild in this folder:
+   npx @tailwindcss/cli@4.1.17 -i ./reference-sheet.input.css -o ../reference-sheet.css --minify
+   Layout utilities only; repeated reference styles live below. */
+@tailwind utilities source(none);
+@source "../../Text.html";
+@source "../../Input Types.html";
+@source "../../Input-Ouput.html";
+@source "../../Alignment.html";
+@source "../../margin-padding.html";
+@source "../../Overflow.html";
+@source "../../Color - Font.html";
+@source "../../Border.html";
+@source "../../Grid.html";
+@source "../../Flex-box.html";
+
+:root {
+    font-family: Arial, sans-serif;
+    color: #333333;
+    background: #ffffff;
+    line-height: 1.6;
+    --sheet-border: #dddddd;
+    --sheet-muted: #60646c;
+    --sheet-surface: #f7f7f7;
+    --sheet-accent: #0056b3;
+    --sheet-error: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+a {
+    color: var(--sheet-accent);
+    text-underline-offset: 3px;
+}
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--sheet-accent);
+    outline-offset: 3px;
+}
+
+.cheatsheet-page {
+    margin: 0;
+    background: #ffffff;
+}
+.sheet {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 28px;
+}
+.hub-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+.embedded .hub-link {
+    display: none;
+}
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--sheet-muted);
+    font-size: 13px;
+}
+.sheet-header h1 {
+    margin: 0;
+    color: #222222;
+    font-size: 30px;
+    line-height: 1.3;
+}
+.sheet-intro {
+    max-width: 760px;
+    margin: 12px 0 0;
+    color: var(--sheet-muted);
+    font-size: 15px;
+}
+.section-nav {
+    margin: 24px 0 32px;
+    padding: 16px 0;
+    border-block: 1px solid var(--sheet-border);
+}
+.section-nav a {
+    font-size: 14px;
+    padding-block: 4px;
+}
+.reference-section {
+    margin-top: 36px;
+    scroll-margin-top: 20px;
+}
+.section-heading {
+    margin-bottom: 16px;
+}
+.section-heading h2 {
+    margin: 0 0 8px;
+    color: #222222;
+    font-size: 21px;
+    line-height: 1.4;
+}
+.section-heading p,
+.input-example > p {
+    max-width: 780px;
+    margin: 0;
+    font-size: 15px;
+}
+.example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    margin-top: 16px;
+    border: 1px solid var(--sheet-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+.example-source,
+.example-result {
+    min-width: 0;
+    padding: 20px;
+}
+.example-source {
+    background: var(--sheet-surface);
+}
+.example-result {
+    border-left: 1px solid var(--sheet-border);
+}
+.example-label {
+    margin: 0 0 12px;
+    color: var(--sheet-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.example-source pre {
+    max-width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+    font-size: 13px;
+    line-height: 1.8;
+    tab-size: 4;
+}
+.example-source pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    overflow-wrap: normal;
+}
+.rendered-example {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+.rendered-example > :first-child {
+    margin-top: 0;
+}
+.rendered-example > :last-child {
+    margin-bottom: 0;
+}
+.rendered-example figure {
+    margin: 0;
+}
+.rendered-example blockquote {
+    margin: 0 0 12px;
+    padding-left: 16px;
+    border-left: 3px solid var(--sheet-border);
+}
+.rendered-example figcaption {
+    color: var(--sheet-muted);
+    font-size: 13px;
+}
+.rendered-example dd {
+    margin-left: 20px;
+    margin-bottom: 12px;
+}
+.rendered-example dt {
+    font-weight: 700;
+}
+.rendered-example pre {
+    overflow-x: auto;
+}
+.rendered-example kbd {
+    padding: 2px 5px;
+    border: 1px solid #a9adb4;
+    border-radius: 3px;
+    font-size: 13px;
+}
+.rendered-example hr {
+    border: 0;
+    border-top: 1px solid var(--sheet-border);
+    margin: 20px 0;
+}
+.heading-preview {
+    display: block;
+    width: 100%;
+    height: 360px;
+    border: 0;
+}
+.heading-demo {
+    margin: 0;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+.heading-demo h1 {
+    margin-top: 0;
+}
+.usage-note {
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: var(--sheet-surface);
+    border-radius: 5px;
+    font-size: 14px;
+}
+.hint {
+    margin: 12px 0 0;
+    color: var(--sheet-muted);
+    font-size: 13px;
+}
+.usage-note code,
+.section-heading code,
+.rendered-example code {
+    padding: 2px 4px;
+    border-radius: 3px;
+    background: #eeeeee;
+    font-size: 0.9em;
+}
+.reference-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sheet-border);
+    color: var(--sheet-muted);
+    font-size: 13px;
+}
+.input-example {
+    margin-top: 28px;
+}
+.input-example h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+.input-example h3 code {
+    margin-left: 8px;
+    color: var(--sheet-muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+.rendered-example label,
+.field label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.rendered-example
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not(
+        [type="image"]
+    ):not([type="button"]):not([type="submit"]):not([type="reset"]),
+.rendered-example textarea,
+.rendered-example select,
+.field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+    background: #ffffff;
+    color: inherit;
+    font-size: 15px;
+}
+.rendered-example textarea {
+    resize: vertical;
+}
+.rendered-example select,
+.rendered-example textarea {
+    margin-bottom: 16px;
+}
+.rendered-example input[type="range"] {
+    width: 100%;
+    accent-color: var(--sheet-accent);
+}
+.rendered-example input[type="color"] {
+    width: 64px;
+    height: 42px;
+    padding: 3px;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+    background: #ffffff;
+}
+.rendered-example input[type="checkbox"],
+.rendered-example input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    accent-color: var(--sheet-accent);
+}
+.rendered-example input[type="image"] {
+    object-fit: contain;
+    padding: 4px;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+}
+.rendered-example fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--sheet-border);
+    border-radius: 5px;
+}
+.rendered-example legend {
+    padding-inline: 4px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.rendered-example fieldset label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 16px;
+    font-weight: 400;
+}
+.control-actions {
+    align-items: center;
+}
+.rendered-example input[type="button"],
+.rendered-example input[type="submit"],
+.rendered-example input[type="reset"],
+.secondary-button {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #a9adb4;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+}
+.rendered-example input[type="submit"] {
+    border-color: var(--sheet-accent);
+    background: var(--sheet-accent);
+    color: #ffffff;
+}
+.rendered-example input[type="button"]:hover,
+.rendered-example input[type="reset"]:hover,
+.secondary-button:hover {
+    background: #eeeeee;
+}
+.rendered-example input[type="submit"]:hover {
+    background: #00458f;
+}
+.demo-status {
+    padding: 12px 16px;
+    background: var(--sheet-surface);
+    border-radius: 5px;
+    font-size: 14px;
+}
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.calculator {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--sheet-border);
+    border-radius: 6px;
+}
+.calculator-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.calculator-heading h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.calculator-heading > span {
+    color: var(--sheet-accent);
+    font-size: 24px;
+}
+.number-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.field {
+    min-width: 0;
+}
+.field input[aria-invalid="true"] {
+    border-color: var(--sheet-error);
+}
+.field-error {
+    margin: 8px 0 0;
+    color: var(--sheet-error);
+    font-size: 13px;
+}
+.calculation-result {
+    margin: 20px 0 16px;
+    padding: 16px;
+    border-radius: 5px;
+    background: var(--sheet-surface);
+}
+.calculation-result .example-label {
+    margin-bottom: 4px;
+}
+.calculation-result output {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+    font-weight: 700;
+}
+.calculator.has-error .calculation-result output {
+    color: var(--sheet-error);
+}
+
+.alignment-stage {
+    padding: 16px;
+    border: 1px dashed #a9adb4;
+    border-radius: 5px;
+}
+.alignment-sample {
+    margin: 0;
+}
+.align-left {
+    text-align: left;
+}
+.align-center {
+    text-align: center;
+}
+.align-right {
+    text-align: right;
+}
+.align-start {
+    text-align: start;
+}
+.align-end {
+    text-align: end;
+}
+.align-justify {
+    text-align: justify;
+}
+.direction-comparison > div + div {
+    margin-top: 20px;
+}
+.direction-comparison .alignment-sample {
+    padding: 12px;
+    background: var(--sheet-surface);
+    border: 1px solid var(--sheet-border);
+    border-radius: 5px;
+}
+.demo-caption {
+    margin: 0 0 12px;
+    color: var(--sheet-muted);
+    font-size: 13px;
+}
+.spacing-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 20px;
+    padding: 16px;
+    background: var(--sheet-surface);
+    border-radius: 5px;
+}
+.spacing-controls label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.spacing-controls output {
+    color: var(--sheet-accent);
+}
+.spacing-controls input {
+    width: 100%;
+    margin: 12px 0 0;
+    accent-color: var(--sheet-accent);
+}
+.box-model-stage {
+    display: flow-root;
+    border: 1px dashed #a9adb4;
+    border-radius: 5px;
+    background: var(--sheet-surface);
+}
+.box-model-box {
+    margin: var(--demo-margin, 24px);
+    padding: var(--demo-padding, 24px);
+    border: 2px solid var(--sheet-accent);
+    background: #e7eef7;
+}
+.box-model-content {
+    padding: 12px;
+    border: 1px dashed #a9adb4;
+    background: #ffffff;
+    text-align: center;
+}
+.table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+.table-scroll:focus-visible,
+.overflow-viewport:focus-visible,
+.axis-horizontal:focus-visible {
+    outline: 2px solid var(--sheet-accent);
+    outline-offset: 3px;
+}
+.reference-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+.reference-table th,
+.reference-table td {
+    padding: 12px;
+    border: 1px solid var(--sheet-border);
+    vertical-align: top;
+}
+.reference-table th {
+    background: var(--sheet-surface);
+}
+.reference-table caption {
+    margin-bottom: 12px;
+    color: var(--sheet-muted);
+    text-align: left;
+}
+.standalone-source {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 6px;
+    background: var(--sheet-surface);
+}
+.standalone-source pre {
+    margin: 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.sizing-comparison > div + div {
+    margin-top: 24px;
+}
+.sizing-demo {
+    width: 160px;
+    padding: 20px;
+    border: 2px solid var(--sheet-accent);
+    background: #e7eef7;
+}
+.sizing-content {
+    box-sizing: content-box;
+}
+.sizing-border {
+    box-sizing: border-box;
+}
+.centering-stage {
+    padding: 16px;
+    border: 1px dashed #a9adb4;
+    border-radius: 5px;
+}
+.centered-block {
+    width: 160px;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 12px;
+    border: 1px solid var(--sheet-accent);
+    border-radius: 5px;
+    background: #e7eef7;
+    text-align: center;
+}
+.overflow-stage {
+    padding: 8px;
+}
+.overflow-viewport {
+    height: 112px;
+    border: 2px dashed #a9adb4;
+    background: #ffffff;
+}
+.overflow-content {
+    min-height: 224px;
+    padding: 12px;
+    background: #e7eef7;
+}
+.overflow-content p {
+    margin: 0 0 16px;
+}
+.overflow-content p:last-child {
+    margin-bottom: 0;
+}
+.overflow-visible {
+    overflow: visible;
+    margin-bottom: 180px;
+}
+.overflow-hidden {
+    overflow: hidden;
+}
+.overflow-scroll {
+    overflow: scroll;
+}
+.overflow-auto {
+    overflow: auto;
+}
+.overflow-clip {
+    overflow: clip;
+}
+.axis-horizontal {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px;
+    overflow-x: auto;
+    border: 1px dashed #a9adb4;
+    background: #e7eef7;
+    white-space: nowrap;
+}
+.axis-vertical {
+    overflow-y: auto;
+}
+.wrapping-demo {
+    padding: 16px;
+    border: 1px dashed #a9adb4;
+    border-radius: 5px;
+    background: #e7eef7;
+    overflow-wrap: anywhere;
+}
+.reference-list {
+    padding-left: 20px;
+    font-size: 15px;
+}
+.reference-list li {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 680px) {
+    .sheet {
+        padding: 20px 16px;
+    }
+    .sheet-header h1 {
+        font-size: 26px;
+    }
+    .section-nav {
+        margin-block: 20px 28px;
+    }
+    .example,
+    .calculator-grid,
+    .spacing-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .example-result {
+        border-left: 0;
+        border-top: 1px solid var(--sheet-border);
+    }
+    .example-source,
+    .example-result,
+    .calculator {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .number-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@source "../../Cursor.html";
+@source "../../Transform.html";

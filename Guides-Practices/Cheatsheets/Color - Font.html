@@ -1,61 +1,355 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Guides</title>
-    <style>
-        img {
-            width: 100px;
-            height: 100px;
-            margin-left: 100px;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Color, typography, gradients, and shadows, with the original effects preserved alongside practical reference examples."
+        />
+        <title>Color &amp; Font | CSS Appearance Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/appearance-demos.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Appearance</p>
+                <h1>Color &amp; Font</h1>
+                <p class="sheet-intro">
+                    Color, typography, gradients, and shadows, with the original effects preserved alongside practical
+                    reference examples.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#color-formats">Color formats</a>
+                <a href="#foreground-background">Text & backgrounds</a>
+                <a href="#gradients">Gradients</a>
+                <a href="#transparency">Transparency</a>
+                <a href="#font-family">Font family & size</a>
+                <a href="#font-properties">Weight & line height</a>
+                <a href="#shadows">Shadows</a>
+                <a href="#gradient-border">Gradient border</a>
+            </nav>
+            <section id="color-formats" class="reference-section" aria-labelledby="color-formats-title">
+                <div class="section-heading">
+                    <h2 id="color-formats-title">Color Formats</h2>
+                    <p>Compare common ways to express the same color, using blue from the existing gradient example.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>/* Three ways to write the same opaque blue. */
+.hex { background-color: #0072ff; }
+.rgb { background-color: rgb(0 114 255); }
+.hsl { background-color: hsl(213.18 100% 50%); }</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <div class="color-format-row">
+                                    <div>
+                                        <div class="color-chip color-hex" aria-hidden="true"></div>
+                                        <code>#0072ff</code>
+                                    </div>
+                                    <div>
+                                        <div class="color-chip color-rgb" aria-hidden="true"></div>
+                                        <code>rgb(0 114 255)</code>
+                                    </div>
+                                    <div>
+                                        <div class="color-chip color-hsl" aria-hidden="true"></div>
+                                        <code>hsl(213.18 100% 50%)</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    Use <code>color</code> for foreground text and <code>background-color</code> for its surface. Color
+                    names such as <code>powderblue</code> are valid too.
+                </p>
+            </section>
 
-        .img1 {
-            box-shadow: 20px 7px 5px red;
-        }
+            <section id="foreground-background" class="reference-section" aria-labelledby="foreground-background-title">
+                <div class="section-heading">
+                    <h2 id="foreground-background-title">Foreground & Background Color</h2>
+                    <p>The original powderblue background and lightcoral text examples.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.background-example {
+    background-color: powderblue;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.font-color {
+    color: lightcoral;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="color-original">
+                                <p data-original-color="0" style="background-color: powderblue" class="box-shadow">
+                                    Background-color
+                                </p>
+                                <p data-original-color="1" style="color: lightcoral" class="text-shadow">Font Color</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    These original colors and shadows are useful demonstrations. Check text contrast against its actual
+                    background before using a combination for readable interface text.
+                </p>
+            </section>
 
-        .img2 {
-            filter: drop-shadow(20px 7px 5px red);
-        }
+            <section id="gradients" class="reference-section" aria-labelledby="gradients-title">
+                <div class="section-heading">
+                    <h2 id="gradients-title">Gradient Background</h2>
+                    <p>A linear gradient is a background image that moves between color stops.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.gradient-example {
+    background: linear-gradient(to right, #ff0000, #0000ff);
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="color-original">
+                                <p
+                                    data-original-color="4"
+                                    style="background: linear-gradient(to right, #ff0000, #0000ff)"
+                                >
+                                    Gradient Background
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        .text-shadow {
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
+            <section id="transparency" class="reference-section" aria-labelledby="transparency-title">
+                <div class="section-heading">
+                    <h2 id="transparency-title">Alpha Color vs. Opacity</h2>
+                    <p>
+                        An alpha channel affects that color. Opacity composites the entire element, including its
+                        descendants.
+                    </p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.whole-element {
+    background-color: #0072ff;
+    opacity: 0.5;
+}
+.background-only {
+    background-color: rgb(0 114 255 / 50%);
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <div class="transparency-row">
+                                    <div>
+                                        <p class="demo-caption">Opacity affects text too</p>
+                                        <div class="opacity-whole">Sample text</div>
+                                    </div>
+                                    <div>
+                                        <p class="demo-caption">Alpha background only</p>
+                                        <div class="opacity-background">Sample text</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        .box-shadow {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
+            <section id="font-family" class="reference-section" aria-labelledby="font-family-title">
+                <div class="section-heading">
+                    <h2 id="font-family-title">Font Family & Size</h2>
+                    <p>The original Georgia font example keeps its font stack and size.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.font-example {
+    font-family: Georgia, &#x27;Times New Roman&#x27;, Times, serif;
+    font-size: 300%;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="color-original">
+                                <p
+                                    data-original-color="3"
+                                    style="
+                                        font-family: Georgia, &quot;Times New Roman&quot;, Times, serif;
+                                        font-size: 300%;
+                                    "
+                                >
+                                    Font Family & Font Size
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    A font stack lists fallbacks in order. End with a generic family such as <code>serif</code> or
+                    <code>sans-serif</code>. Here, 300% of the original 16px base is 48px.
+                </p>
+            </section>
 
-        .gradient-bg {
-            background: linear-gradient(to right, #ff0000, #0000ff);
-        }
+            <section id="font-properties" class="reference-section" aria-labelledby="font-properties-title">
+                <div class="section-heading">
+                    <h2 id="font-properties-title">Weight, Style & Line Height</h2>
+                    <p>Compare common font weights and use a readable line height.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.type-sample {
+    font: italic 700 1rem/1.8 Arial, sans-serif;
+    letter-spacing: 0.02em;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="appearance-preview">
+                                <p class="type-weight-normal">Normal weight · 400</p>
+                                <p class="type-weight-bold">Bold weight · 700</p>
+                                <p class="type-properties">
+                                    Italic, bold text with a generous line height. A unitless line-height scales with
+                                    the font size.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    In the <code>font</code> shorthand, size and family are required; line-height follows a slash. The
+                    shorthand resets several other font properties. <code>rem</code> is relative to the root font size;
+                    <code>em</code> depends on the current context.
+                </p>
+            </section>
 
-        .border-gradient {
-            padding: 12px;
-            border-radius: 10px;
-            border: 4px solid;
-            border-image: linear-gradient(to right, #00c6ff, #0072ff) 1;
-            background-color: #fff;
-        }
-        
-    </style>
-</head>
-<body>
-    <p style="background-color: powderblue;" class="box-shadow">Background-color</p>
-    <p style="color: lightcoral;" class="text-shadow">Font Color</p>
-    <p style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">Text Shadow</p>
-    <p style="font-family: Georgia, 'Times New Roman', Times, serif; font-size: 300%;">Font Family & Font Size</p>
-    <p style="background: linear-gradient(to right, #ff0000, #0000ff);">Gradient Background</p>
+            <section id="shadows" class="reference-section" aria-labelledby="shadows-title">
+                <div class="section-heading">
+                    <h2 id="shadows-title">Text, Box & Drop Shadows</h2>
+                    <p>Compare the original text shadow and two Baymax image effects.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.img1 { box-shadow: 20px 7px 5px red; }
+.img2 { filter: drop-shadow(20px 7px 5px red); }</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="color-original">
+                                <p data-original-color="2" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)">
+                                    Text Shadow
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="shadow-comparison">
+                    <div class="original-shadow-panel">
+                        <h3>Box shadow</h3>
+                        <div class="color-original">
+                            <p data-original-color="5">Box Shadow</p>
+                            <img
+                                data-original-color="6"
+                                src="assets/images/Baymax_Superhero_Render.png"
+                                alt="Baymax1"
+                                class="img1"
+                            />
+                        </div>
+                    </div>
+                    <div class="original-shadow-panel">
+                        <h3>Drop shadow</h3>
+                        <div class="color-original">
+                            <p data-original-color="7">Drop Shadow</p>
+                            <img
+                                data-original-color="8"
+                                src="assets/images/Baymax_Superhero_Render.png"
+                                alt="Baymax2"
+                                class="img2"
+                            />
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <code>box-shadow</code> follows the element's rectangular box. <code>drop-shadow()</code> follows
+                    the visible alpha shape, making the difference clear on this transparent image. The original red
+                    shadow values are unchanged.
+                </p>
+            </section>
 
-    <p>Box Shadow</p>
-    <img src="Source/Baymax_Superhero_Render.png" alt="Baymax1" class="img1"> 
-    <p>Drop Shadow</p>
-    <img src="Source/Baymax_Superhero_Render.png" alt="Baymax2" class="img2"> 
-
-    
-    <span class="label">Border Gradient</span>
-    <p class="border-gradient">This uses a gradient border using <code>border-image</code>.</p>
-
-</body>
+            <section id="gradient-border" class="reference-section" aria-labelledby="gradient-border-title">
+                <div class="section-heading">
+                    <h2 id="gradient-border-title">Gradient Border</h2>
+                    <p>The original cyan-to-blue border-image example.</p>
+                </div>
+                <div class="example">
+                    <div class="example-source">
+                        <p class="example-label">CSS</p>
+                        <pre><code>.border-gradient {
+    padding: 12px;
+    border-radius: 10px;
+    border: 4px solid;
+    border-image: linear-gradient(to right, #00c6ff, #0072ff) 1;
+    background-color: #fff;
+}</code></pre>
+                    </div>
+                    <div class="example-result">
+                        <p class="example-label">Result</p>
+                        <div class="rendered-example">
+                            <div class="color-original">
+                                <p data-original-color="9" class="border-gradient">
+                                    This uses a gradient border using <code>border-image</code>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="usage-note">
+                    <code>border-image</code> paints the border from an image or gradient. It does not follow
+                    <code>border-radius</code>, so the original example keeps square painted corners despite its radius
+                    declaration.
+                </p>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    References:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color">color</a>,
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font">font</a>,
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/opacity">opacity</a>,
+                    and
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-image"
+                        >border-image</a
+                    >
+                    on MDN.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

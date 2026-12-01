@@ -1,89 +1,366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cursor</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f0f0f0;
-            font-family: Arial, sans-serif;
-        }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Preview the original native and custom cursors, with their original red hover treatment and clearer usage notes."
+        />
+        <title>Cursor | CSS Effects &amp; Interaction Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <link rel="stylesheet" href="./css/interaction-demos.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">CSS Effects &amp; Interaction</p>
+                <h1>Cursor</h1>
+                <p class="sheet-intro">
+                    Preview the original native and custom cursors, with their original red hover treatment and clearer
+                    usage notes.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#basic">Basic Cursors</a>
+                <a href="#resize">Resize Cursors</a>
+                <a href="#other">Other Cursors</a>
+                <a href="#custom">Custom Cursors</a>
+                <a href="#usage">Usage & custom paths</a>
+            </nav>
+            <section id="basic" class="reference-section" aria-labelledby="basic-title">
+                <div class="section-heading">
+                    <h2 id="basic-title">Basic Cursors</h2>
+                    <p>Hover each original tile to compare common pointer shapes.</p>
+                </div>
+                <div class="cursor-original">
+                    <div class="cursor-gallery">
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: auto" data-original-cursor="0">
+                                <span>Auto</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: auto;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: default" data-original-cursor="1">
+                                <span>Default</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: default;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: pointer" data-original-cursor="2">
+                                <span>Pointer</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: pointer;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: wait" data-original-cursor="3">
+                                <span>Wait</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: wait;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: text" data-original-cursor="4">
+                                <span>Text</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: text;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: move" data-original-cursor="5">
+                                <span>Move</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: move;</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        .category {
-            grid-column: 1 / -1;
-            font-size: 16px;
-            font-weight: bold;
-        }
+            <section id="resize" class="reference-section" aria-labelledby="resize-title">
+                <div class="section-heading">
+                    <h2 id="resize-title">Resize Cursors</h2>
+                    <p>
+                        Directional cursors communicate a possible resize direction. The examples only preview their
+                        appearance.
+                    </p>
+                </div>
+                <div class="cursor-original">
+                    <div class="cursor-gallery">
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: e-resize" data-original-cursor="6">
+                                <span>E Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: e-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: n-resize" data-original-cursor="7">
+                                <span>N Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: n-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: ne-resize" data-original-cursor="8">
+                                <span>NE Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: ne-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: nw-resize" data-original-cursor="9">
+                                <span>NW Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: nw-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: s-resize" data-original-cursor="10">
+                                <span>S Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: s-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: se-resize" data-original-cursor="11">
+                                <span>SE Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: se-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: sw-resize" data-original-cursor="12">
+                                <span>SW Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: sw-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: w-resize" data-original-cursor="13">
+                                <span>W Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: w-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: ew-resize" data-original-cursor="14">
+                                <span>EW Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: ew-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: ns-resize" data-original-cursor="15">
+                                <span>NS Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: ns-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: nesw-resize" data-original-cursor="16">
+                                <span>NESW Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: nesw-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: nwse-resize" data-original-cursor="17">
+                                <span>NWSE Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: nwse-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: col-resize" data-original-cursor="18">
+                                <span>Column Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: col-resize;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: row-resize" data-original-cursor="19">
+                                <span>Row Resize</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: row-resize;</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        .cursor-container {
-            /* width: 150px; */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background-color: #fff;
-            transition: transform 0.3s ease;
-        }
+            <section id="other" class="reference-section" aria-labelledby="other-title">
+                <div class="section-heading">
+                    <h2 id="other-title">Other Cursors</h2>
+                    <p>Compare action hints, selection, navigation, and status cursors.</p>
+                </div>
+                <div class="cursor-original">
+                    <div class="cursor-gallery">
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: crosshair" data-original-cursor="20">
+                                <span>Crosshair</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: crosshair;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: not-allowed" data-original-cursor="21">
+                                <span>Not Allowed</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: not-allowed;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: all-scroll" data-original-cursor="22">
+                                <span>All Scroll</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: all-scroll;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: help" data-original-cursor="23">
+                                <span>Help</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: help;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: alias" data-original-cursor="24">
+                                <span>Alias</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: alias;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: copy" data-original-cursor="25">
+                                <span>Copy</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: copy;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: grab" data-original-cursor="26">
+                                <span>Grab</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: grab;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: grabbing" data-original-cursor="27">
+                                <span>Grabbing</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: grabbing;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: zoom-in" data-original-cursor="28">
+                                <span>Zoom In</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: zoom-in;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div class="cursor-container" style="cursor: zoom-out" data-original-cursor="29">
+                                <span>Zoom Out</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: zoom-out;</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        .cursor-container:hover {
-            background-color: red;
-            color: white;
-        }
-    </style>
-</head>
-<body>
-    <div class="category">Basic Cursors</div>
-    <div class="cursor-container" style="cursor: auto;"><span>Auto</span></div>
-    <div class="cursor-container" style="cursor: default;"><span>Default</span></div>
-    <div class="cursor-container" style="cursor: pointer;"><span>Pointer</span></div>
-    <div class="cursor-container" style="cursor: wait;"><span>Wait</span></div>
-    <div class="cursor-container" style="cursor: text;"><span>Text</span></div>
-    <div class="cursor-container" style="cursor: move;"><span>Move</span></div>
+            <section id="custom" class="reference-section" aria-labelledby="custom-title">
+                <div class="section-heading">
+                    <h2 id="custom-title">Custom Cursors</h2>
+                    <p>The six original 32 × 32 PNG cursors keep their auto fallback.</p>
+                </div>
+                <div class="cursor-original">
+                    <div class="cursor-gallery">
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/pizza.png&quot;), auto"
+                                data-original-cursor="30"
+                            >
+                                <span>pizza</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: url(&#x27;assets/images/pizza.png&#x27;), auto;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/wand.png&quot;), auto"
+                                data-original-cursor="31"
+                            >
+                                <span>wand</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: url(&#x27;assets/images/wand.png&#x27;), auto;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/lipstick.png&quot;), auto"
+                                data-original-cursor="32"
+                            >
+                                <span>lipstick</span>
+                            </div>
+                            <code class="cursor-syntax"
+                                >cursor: url(&#x27;assets/images/lipstick.png&#x27;), auto;</code
+                            >
+                        </div>
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/feather.png&quot;), auto"
+                                data-original-cursor="33"
+                            >
+                                <span>feather</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: url(&#x27;assets/images/feather.png&#x27;), auto;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/sword.png&quot;), auto"
+                                data-original-cursor="34"
+                            >
+                                <span>sword</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: url(&#x27;assets/images/sword.png&#x27;), auto;</code>
+                        </div>
+                        <div class="cursor-item">
+                            <div
+                                class="cursor-container"
+                                style="cursor: url(&quot;assets/images/rocket.png&quot;), auto"
+                                data-original-cursor="35"
+                            >
+                                <span>rocket</span>
+                            </div>
+                            <code class="cursor-syntax">cursor: url(&#x27;assets/images/rocket.png&#x27;), auto;</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <div class="category">Resize Cursors</div>
-    <div class="cursor-container" style="cursor: e-resize;"><span>E Resize</span></div>
-    <div class="cursor-container" style="cursor: n-resize;"><span>N Resize</span></div>
-    <div class="cursor-container" style="cursor: ne-resize;"><span>NE Resize</span></div>
-    <div class="cursor-container" style="cursor: nw-resize;"><span>NW Resize</span></div>
-    <div class="cursor-container" style="cursor: s-resize;"><span>S Resize</span></div>
-    <div class="cursor-container" style="cursor: se-resize;"><span>SE Resize</span></div>
-    <div class="cursor-container" style="cursor: sw-resize;"><span>SW Resize</span></div>
-    <div class="cursor-container" style="cursor: w-resize;"><span>W Resize</span></div>
-    <div class="cursor-container" style="cursor: ew-resize;"><span>EW Resize</span></div>
-    <div class="cursor-container" style="cursor: ns-resize;"><span>NS Resize</span></div>
-    <div class="cursor-container" style="cursor: nesw-resize;"><span>NESW Resize</span></div>
-    <div class="cursor-container" style="cursor: nwse-resize;"><span>NWSE Resize</span></div>
-    <div class="cursor-container" style="cursor: col-resize;"><span>Column Resize</span></div>
-    <div class="cursor-container" style="cursor: row-resize;"><span>Row Resize</span></div>
-
-    <div class="category">Other Cursors</div>
-    <div class="cursor-container" style="cursor: crosshair;"><span>Crosshair</span></div>
-    <div class="cursor-container" style="cursor: not-allowed;"><span>Not Allowed</span></div>
-    <div class="cursor-container" style="cursor: all-scroll;"><span>All Scroll</span></div>
-    <div class="cursor-container" style="cursor: help;"><span>Help</span></div>
-    <div class="cursor-container" style="cursor: alias;"><span>Alias</span></div>
-    <div class="cursor-container" style="cursor: copy;"><span>Copy</span></div>
-    <div class="cursor-container" style="cursor: grab;"><span>Grab</span></div>
-    <div class="cursor-container" style="cursor: grabbing;"><span>Grabbing</span></div>
-    <div class="cursor-container" style="cursor: zoom-in;"><span>Zoom In</span></div>
-    <div class="cursor-container" style="cursor: zoom-out;"><span>Zoom Out</span></div>
-
-    <div class="category">Custom Cursors</div>
-    <div class="cursor-container" style="cursor: url('Source/pizza.png'), auto;"><span>pizza</span></div>
-    <div class="cursor-container" style="cursor: url('Source/wand.png'), auto;"><span>wand</span></div>
-    <div class="cursor-container" style="cursor: url('Source/lipstick.png'), auto;"><span>lipstick</span></div>
-    <div class="cursor-container" style="cursor: url('Source/feather.png'), auto;"><span>feather</span></div>
-    <div class="cursor-container" style="cursor: url('Source/sword.png'), auto;"><span>sword</span></div>
-    <div class="cursor-container" style="cursor: url('Source/rocket.png'), auto;"><span>rocket</span></div>
-</body>
+            <section id="usage" class="reference-section" aria-labelledby="usage-title">
+                <div class="section-heading">
+                    <h2 id="usage-title">Usage & Custom Cursor Paths</h2>
+                    <p>Keep behavior and pointer hints consistent.</p>
+                </div>
+                <ul class="interaction-list">
+                    <li>
+                        A cursor only changes the pointer's appearance. <code>copy</code> does not copy content,
+                        <code>wait</code> does not start loading, and <code>not-allowed</code> does not disable a
+                        control.
+                    </li>
+                    <li>
+                        Choose a cursor that matches the real interaction, and keep native links and buttons usable with
+                        a keyboard.
+                    </li>
+                    <li>
+                        Custom cursor URLs need a final keyword fallback. Optional coordinates identify the image's
+                        hotspot.
+                    </li>
+                    <li>
+                        Tile styles use paths relative to this HTML page. External stylesheets resolve URLs from the
+                        stylesheet's folder.
+                    </li>
+                    <li>
+                        Cursor appearance varies by browser and operating system. Touch-only interaction may have no
+                        visible pointer.
+                    </li>
+                </ul>
+                <div class="interaction-source">
+                    <pre><code>.custom-cursor {
+    /* Path relative to a stylesheet in css/. */
+    cursor: url(&#x27;../assets/images/pizza.png&#x27;) 0 0, auto;
+}</code></pre>
+                </div>
+            </section>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor">MDN cursor</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

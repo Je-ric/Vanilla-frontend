@@ -1,180 +1,500 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Input Types</title>
-  <style>
-    .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-
-    .input {
-      flex: 1 0 45%;
-      margin-bottom: 20px;
-      padding: 10px;
-      background-color: #f0f0f0;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      display: flex;
-      align-items: start;
-      justify-content: space-between;
-      line-height: 1.6;
-    }
-
-    .category {
-      flex-basis: 100%;
-      margin-bottom: 30px;
-      font-weight: bold;
-      text-transform: uppercase;
-    }
-  </style>
-</head>
-<body>
-  <form>
-    <div class="container">
-      <div class="category">Basic Inputs</div>
-      <div class="input">
-        &lt;input type="button"&gt;
-        <input type="button">
-      </div>
-
-      <div class="input">
-        &lt;input type="checkbox"&gt;
-        <input type="checkbox">
-      </div>
-
-      <div class="input">
-        &lt;input type="color"&gt;
-        <input type="color">
-      </div>
-
-      <div class="input">
-        &lt;input type="date"&gt;
-        <input type="date">
-      </div>
-
-      <div class="input">
-        &lt;input type="datetime-local"&gt;
-        <input type="datetime-local">
-      </div>
-
-      <div class="input">
-        &lt;input type="email"&gt;
-        <input type="email">
-      </div>
-
-      <div class="input">
-        &lt;input type="file"&gt;
-        <input type="file">
-      </div>
-
-      <div class="input">
-        &lt;input type="hidden"&gt;
-        <input type="hidden">
-      </div>
-
-      <div class="input">
-        &lt;input type="image"&gt;
-        <input type="image">
-      </div>
-
-      <div class="input">
-        &lt;input type="month"&gt;
-        <input type="month">
-      </div>
-
-      <div class="category">Numeric Inputs</div>
-      <div class="input">
-        &lt;input type="number"&gt;
-        <input type="number">
-      </div>
-
-      <div class="input">
-        &lt;input type="password"&gt;
-        <input type="password">
-      </div>
-
-      <div class="input">
-        &lt;input type="radio"&gt;
-        <input type="radio">
-      </div>
-
-      <div class="input">
-        &lt;input type="range"&gt;
-        <input type="range">
-      </div>
-
-      <div class="input">
-        &lt;input type="search"&gt;
-        <input type="search">
-      </div>
-
-      <div class="input">
-        &lt;input type="tel"&gt;
-        <input type="tel">
-      </div>
-
-      <div class="input">
-        &lt;input type="text"&gt;
-        <input type="text">
-      </div>
-
-      <div class="input">
-        &lt;input type="time"&gt;
-        <input type="time">
-      </div>
-
-      <div class="input">
-        &lt;input type="url"&gt;
-        <input type="url">
-      </div>
-
-      <div class="input">
-        &lt;input type="week"&gt;
-        <input type="week">
-      </div>
-
-      <div class="category">Buttons</div>
-      <div class="input">
-        &lt;input type="submit" value="Submit"&gt;
-        <input type="submit" value="Submit">
-      </div>
-
-      <div class="input">
-        &lt;input type="submit"&gt;
-        <input type="submit">
-      </div>
-
-      <div class="input">
-        &lt;input type="reset"&gt;
-        <input type="reset">
-      </div>
-
-      <div class="input">
-        &lt;textarea&gt;&lt;/textarea&gt;
-        <textarea></textarea>
-      </div>
-
-      <div class="input">
-        &lt;select&gt;<br>
-        &nbsp; &nbsp; &lt;option value="volvo"&gt;Volvo&lt;/option&gt;<br>
-        &nbsp; &nbsp; &lt;option value="saab"&gt;Saab&lt;/option&gt;<br>
-        &nbsp; &nbsp; &lt;option value="mercedes"&gt;Mercedes&lt;/option&gt;<br>
-        &nbsp; &nbsp; &lt;option value="audi"&gt;Audi&lt;/option&gt;<br>
-        &lt;/select&gt;
-        <select>
-          <option value="volvo">Volvo</option>
-          <option value="saab">Saab</option>
-          <option value="mercedes">Mercedes</option>
-          <option value="audi">Audi</option>
-        </select>
-      </div>
-    </div>
-  </form>
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Explore labeled native form controls, compare their HTML, and try their browser behavior."
+        />
+        <title>Input Types | HTML &amp; Forms Cheatsheets</title>
+        <link rel="stylesheet" href="./css/reference-sheet.css" />
+        <script src="./js/reference-sheet.js" defer></script>
+    </head>
+    <body class="cheatsheet-page">
+        <main class="sheet">
+            <header class="sheet-header">
+                <a class="hub-link" href="./index.html#overview" target="_top">← All cheatsheets</a>
+                <p class="eyebrow">HTML &amp; Forms</p>
+                <h1>Input Types</h1>
+                <p class="sheet-intro">
+                    Explore labeled native form controls, compare their HTML, and try their browser behavior.
+                </p>
+            </header>
+            <nav class="section-nav flex flex-wrap gap-[12px]" aria-label="On this page">
+                <a href="#text-fields">Text Fields</a>
+                <a href="#numbers-choices">Numbers & Choices</a>
+                <a href="#dates-times">Dates & Times</a>
+                <a href="#files-hidden">Files & Hidden Values</a>
+                <a href="#buttons">Buttons</a>
+                <a href="#other-controls">Other Controls</a>
+            </nav>
+            <p class="usage-note">
+                Try the controls with sample values. Native control appearance and support vary by browser.
+            </p>
+            <form data-input-examples>
+                <section id="text-fields" class="reference-section" aria-labelledby="text-fields-title">
+                    <div class="section-heading"><h2 id="text-fields-title">Text Fields</h2></div>
+                    <article class="input-example" aria-labelledby="example-text-title">
+                        <h3 id="example-text-title">Text <code>text</code></h3>
+                        <p>Plain text. Associate a visible label with the control.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-text&quot;&gt;Your name&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;example-text&quot; name=&quot;text&quot; autocomplete=&quot;name&quot; placeholder=&quot;Alex&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-text">Your name</label>
+                                    <input
+                                        type="text"
+                                        id="example-text"
+                                        name="text"
+                                        autocomplete="name"
+                                        placeholder="Alex"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-email-title">
+                        <h3 id="example-email-title">Email <code>email</code></h3>
+                        <p>The browser can check email syntax; it cannot confirm that an address exists.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-email&quot;&gt;Email address&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;example-email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot; placeholder=&quot;alex@example.com&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-email">Email address</label>
+                                    <input
+                                        type="email"
+                                        id="example-email"
+                                        name="email"
+                                        autocomplete="email"
+                                        placeholder="alex@example.com"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-password-title">
+                        <h3 id="example-password-title">Password <code>password</code></h3>
+                        <p>Masks the value on screen. Use sample text in this demo.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-password&quot;&gt;Example password&lt;/label&gt;
+&lt;input type=&quot;password&quot; id=&quot;example-password&quot; name=&quot;password&quot; autocomplete=&quot;new-password&quot; placeholder=&quot;Try sample text&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-password">Example password</label>
+                                    <input
+                                        type="password"
+                                        id="example-password"
+                                        name="password"
+                                        autocomplete="new-password"
+                                        placeholder="Try sample text"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-search-title">
+                        <h3 id="example-search-title">Search <code>search</code></h3>
+                        <p>A search field; filtering or searching requires application behavior.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-search&quot;&gt;Search term&lt;/label&gt;
+&lt;input type=&quot;search&quot; id=&quot;example-search&quot; name=&quot;search&quot; placeholder=&quot;Find a topic&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-search">Search term</label>
+                                    <input type="search" id="example-search" name="search" placeholder="Find a topic" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-tel-title">
+                        <h3 id="example-tel-title">Telephone <code>tel</code></h3>
+                        <p>Often opens a telephone keypad. It does not enforce a phone-number format.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-tel&quot;&gt;Phone number&lt;/label&gt;
+&lt;input type=&quot;tel&quot; id=&quot;example-tel&quot; name=&quot;tel&quot; autocomplete=&quot;tel&quot; placeholder=&quot;0917 123 4567&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-tel">Phone number</label>
+                                    <input
+                                        type="tel"
+                                        id="example-tel"
+                                        name="tel"
+                                        autocomplete="tel"
+                                        placeholder="0917 123 4567"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-url-title">
+                        <h3 id="example-url-title">URL <code>url</code></h3>
+                        <p>Checks URL syntax when validation runs.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-url&quot;&gt;Website URL&lt;/label&gt;
+&lt;input type=&quot;url&quot; id=&quot;example-url&quot; name=&quot;url&quot; placeholder=&quot;https://example.com&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-url">Website URL</label>
+                                    <input type="url" id="example-url" name="url" placeholder="https://example.com" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <section id="numbers-choices" class="reference-section" aria-labelledby="numbers-choices-title">
+                    <div class="section-heading"><h2 id="numbers-choices-title">Numbers & Choices</h2></div>
+                    <article class="input-example" aria-labelledby="example-number-title">
+                        <h3 id="example-number-title">Number <code>number</code></h3>
+                        <p>Use min, max, and step to describe the accepted range.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-number&quot;&gt;Quantity&lt;/label&gt;
+&lt;input type=&quot;number&quot; id=&quot;example-number&quot; name=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;3&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-number">Quantity</label>
+                                    <input
+                                        type="number"
+                                        id="example-number"
+                                        name="number"
+                                        min="0"
+                                        max="100"
+                                        step="1"
+                                        value="3"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-range-title">
+                        <h3 id="example-range-title">Range <code>range</code></h3>
+                        <p>A slider for approximate numeric selection.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-range&quot;&gt;Volume&lt;/label&gt;
+&lt;input type=&quot;range&quot; id=&quot;example-range&quot; name=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;50&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-range">Volume</label>
+                                    <input type="range" id="example-range" name="range" min="0" max="100" value="50" />
+                                    <output for="example-range" data-range-output>50</output>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-color-title">
+                        <h3 id="example-color-title">Color <code>color</code></h3>
+                        <p>Opens the browser color picker.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-color&quot;&gt;Accent color&lt;/label&gt;
+&lt;input type=&quot;color&quot; id=&quot;example-color&quot; name=&quot;color&quot; value=&quot;#0056b3&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-color">Accent color</label>
+                                    <input type="color" id="example-color" name="color" value="#0056b3" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-checkbox-title">
+                        <h3 id="example-checkbox-title">Checkbox <code>checkbox</code></h3>
+                        <p>A checkbox represents an independent on/off choice.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-checkbox&quot;&gt;Receive example updates&lt;/label&gt;
+&lt;input type=&quot;checkbox&quot; id=&quot;example-checkbox&quot; name=&quot;checkbox&quot; value=&quot;updates&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-checkbox">Receive example updates</label>
+                                    <input type="checkbox" id="example-checkbox" name="checkbox" value="updates" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-radio-title">
+                        <h3 id="example-radio-title">Radio <code>radio</code></h3>
+                        <p>Radio buttons with the same name form a single-choice group.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Preferred format&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;format&quot; value=&quot;html&quot; checked&gt; HTML&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;format&quot; value=&quot;pdf&quot;&gt; PDF&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <fieldset>
+                                        <legend>Preferred format</legend>
+                                        <label><input type="radio" name="format" value="html" checked /> HTML</label>
+                                        <label><input type="radio" name="format" value="pdf" /> PDF</label>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <section id="dates-times" class="reference-section" aria-labelledby="dates-times-title">
+                    <div class="section-heading"><h2 id="dates-times-title">Dates & Times</h2></div>
+                    <article class="input-example" aria-labelledby="example-date-title">
+                        <h3 id="example-date-title">Date <code>date</code></h3>
+                        <p>A calendar date without a time or time zone.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-date&quot;&gt;Event date&lt;/label&gt;
+&lt;input type=&quot;date&quot; id=&quot;example-date&quot; name=&quot;date&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-date">Event date</label>
+                                    <input type="date" id="example-date" name="date" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-time-title">
+                        <h3 id="example-time-title">Time <code>time</code></h3>
+                        <p>A time of day without a date or time zone.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-time&quot;&gt;Start time&lt;/label&gt;
+&lt;input type=&quot;time&quot; id=&quot;example-time&quot; name=&quot;time&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-time">Start time</label>
+                                    <input type="time" id="example-time" name="time" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-datetime-local-title">
+                        <h3 id="example-datetime-local-title">Local date and time <code>datetime-local</code></h3>
+                        <p>A date and time without a time-zone offset.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-datetime-local&quot;&gt;Appointment&lt;/label&gt;
+&lt;input type=&quot;datetime-local&quot; id=&quot;example-datetime-local&quot; name=&quot;datetime-local&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-datetime-local">Appointment</label>
+                                    <input type="datetime-local" id="example-datetime-local" name="datetime-local" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-month-title">
+                        <h3 id="example-month-title">Month <code>month</code></h3>
+                        <p>A year and month. Browser controls may vary.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-month&quot;&gt;Billing month&lt;/label&gt;
+&lt;input type=&quot;month&quot; id=&quot;example-month&quot; name=&quot;month&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-month">Billing month</label>
+                                    <input type="month" id="example-month" name="month" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-week-title">
+                        <h3 id="example-week-title">Week <code>week</code></h3>
+                        <p>A week and year. Browser controls may vary.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-week&quot;&gt;Planning week&lt;/label&gt;
+&lt;input type=&quot;week&quot; id=&quot;example-week&quot; name=&quot;week&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-week">Planning week</label>
+                                    <input type="week" id="example-week" name="week" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <section id="files-hidden" class="reference-section" aria-labelledby="files-hidden-title">
+                    <div class="section-heading"><h2 id="files-hidden-title">Files & Hidden Values</h2></div>
+                    <article class="input-example" aria-labelledby="example-file-title">
+                        <h3 id="example-file-title">File <code>file</code></h3>
+                        <p>
+                            The selected file stays local in this demo. The accept attribute guides the picker; it is
+                            not server validation.
+                        </p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;label for=&quot;example-file&quot;&gt;Choose a sample image&lt;/label&gt;
+&lt;input type=&quot;file&quot; id=&quot;example-file&quot; name=&quot;file&quot; accept=&quot;image/*&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <label for="example-file">Choose a sample image</label>
+                                    <input type="file" id="example-file" name="file" accept="image/*" />
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="input-example" aria-labelledby="example-hidden-title">
+                        <h3 id="example-hidden-title">Hidden <code>hidden</code></h3>
+                        <p>A hidden input has no visible control. Hidden values can be changed by the user.</p>
+                        <div class="example">
+                            <div class="example-source">
+                                <p class="example-label">HTML</p>
+                                <pre><code>&lt;input type=&quot;hidden&quot; name=&quot;source&quot; value=&quot;html-forms-demo&quot;&gt;</code></pre>
+                            </div>
+                            <div class="example-result">
+                                <p class="example-label">Result</p>
+                                <div class="rendered-example">
+                                    <input type="hidden" name="source" value="html-forms-demo" />
+                                    <p class="hint">
+                                        There is no visible control. This example stores <code>html-forms-demo</code> as
+                                        its value.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+                <section id="buttons" class="reference-section" aria-labelledby="buttons-title">
+                    <div class="section-heading">
+                        <h2 id="buttons-title">Buttons</h2>
+                        <p>
+                            Submit runs browser validation; reset restores this form's defaults. An image input is also
+                            a submit control.
+                        </p>
+                    </div>
+                    <div class="example">
+                        <div class="example-source">
+                            <p class="example-label">HTML</p>
+                            <pre><code>&lt;input type=&quot;button&quot; value=&quot;Try action&quot;&gt;
+&lt;input type=&quot;submit&quot; value=&quot;Check examples&quot;&gt;
+&lt;input type=&quot;reset&quot; value=&quot;Reset examples&quot;&gt;
+&lt;input type=&quot;image&quot; src=&quot;assets/images/rocket.png&quot; alt=&quot;Submit example&quot; width=&quot;40&quot; height=&quot;40&quot;&gt;</code></pre>
+                        </div>
+                        <div class="example-result">
+                            <p class="example-label">Result</p>
+                            <div class="rendered-example">
+                                <div class="control-actions flex flex-wrap gap-[12px]">
+                                    <input type="button" value="Try action" data-demo-button />
+                                    <input type="submit" value="Check examples" />
+                                    <input type="reset" value="Reset examples" />
+                                    <input
+                                        type="image"
+                                        src="assets/images/rocket.png"
+                                        alt="Submit example"
+                                        width="40"
+                                        height="40"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="demo-status" data-demo-status role="status">Practice only. Nothing is sent or saved.</p>
+                </section>
+                <section id="other-controls" class="reference-section" aria-labelledby="other-controls-title">
+                    <div class="section-heading">
+                        <h2 id="other-controls-title">Other Controls</h2>
+                        <p>Textarea and select are separate elements, rather than input types.</p>
+                    </div>
+                    <div class="example">
+                        <div class="example-source">
+                            <p class="example-label">HTML</p>
+                            <pre><code>&lt;label for=&quot;example-message&quot;&gt;Message&lt;/label&gt;
+&lt;textarea id=&quot;example-message&quot; name=&quot;message&quot; rows=&quot;3&quot; placeholder=&quot;Write a short message&quot;&gt;&lt;/textarea&gt;
+&lt;label for=&quot;example-select&quot;&gt;Favorite browser&lt;/label&gt;
+&lt;select id=&quot;example-select&quot; name=&quot;browser&quot;&gt;
+    &lt;option value=&quot;firefox&quot;&gt;Firefox&lt;/option&gt;
+    &lt;option value=&quot;chrome&quot;&gt;Chrome&lt;/option&gt;
+    &lt;option value=&quot;edge&quot;&gt;Edge&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+                        </div>
+                        <div class="example-result">
+                            <p class="example-label">Result</p>
+                            <div class="rendered-example">
+                                <label for="example-message">Message</label>
+                                <textarea
+                                    id="example-message"
+                                    name="message"
+                                    rows="3"
+                                    placeholder="Write a short message"
+                                ></textarea>
+                                <label for="example-select">Favorite browser</label>
+                                <select id="example-select" name="browser">
+                                    <option value="firefox">Firefox</option>
+                                    <option value="chrome">Chrome</option>
+                                    <option value="edge">Edge</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </form>
+            <footer class="reference-footer">
+                <p>
+                    Reference:
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input"
+                        >MDN input elements</a
+                    >. A real application must validate submitted data on its server.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

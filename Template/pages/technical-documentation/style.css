@@ -23,7 +23,7 @@ h2 {
   margin: 10px;
   text-align: center;
   font-size: 1.8em;
-  font-weight: thin;
+  font-weight: bold;
 }
 
 #documentation h2 {
@@ -59,6 +59,8 @@ h2 {
   margin-left: 310px;
   padding: 20px;
   margin-bottom: 110px;
+  min-width: 0;
+  max-width: calc(100% - 370px);
 }
 
 section article {
@@ -74,7 +76,7 @@ section li {
 pre {
   display: block;
   text-align: left;
-  white-space: pre-line;
+  white-space: pre;
   position: relative;
   word-break: normal;
   word-wrap: normal;
@@ -83,6 +85,7 @@ pre {
   padding: 15px;
   margin: 10px;
   border-radius: 5px;
+  overflow-x: auto;
 }
 
 .hscroll {
@@ -92,6 +95,123 @@ pre {
 table {
   caption-side: bottom;
   border-collapse: collapse;
+}
+
+.page-title {
+  color: black;
+  font-size: 1.8em;
+  margin: 0 0 15px;
+}
+
+#documentation section {
+  margin-bottom: 35px;
+  scroll-margin-top: 15px;
+}
+
+#documentation p,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+pre code {
+  overflow-wrap: normal;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid rgba(0, 22, 22, 0.4);
+  vertical-align: top;
+}
+
+caption {
+  padding: 10px;
+  text-align: left;
+}
+
+.example-preview,
+.note,
+.mistake {
+  padding: 15px;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+.note,
+.mistake {
+  color: #4d4e53;
+  background-color: #f7f7f7;
+}
+
+.example-preview {
+  border: 1px solid rgba(0, 22, 22, 0.4);
+}
+
+.example-label {
+  margin-top: 0;
+  font-weight: bold;
+}
+
+.example-preview figure {
+  margin: 0;
+}
+
+.example-preview img {
+  max-width: 100%;
+  height: auto;
+}
+
+.demo-field {
+  margin-bottom: 15px;
+}
+
+.demo-field label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.demo-field input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+}
+
+.demo-field input,
+.example-preview button {
+  padding: 8px;
+  color: inherit;
+  font: inherit;
+}
+
+.practice-preview {
+  display: block;
+  box-sizing: border-box;
+  height: 650px;
+  border: 1px solid rgba(0, 22, 22, 0.4);
+  border-radius: 5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 10px;
+  z-index: 2;
+  padding: 10px;
+  color: #4d4e53;
+  background: #ffffff;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.hscroll:focus-visible {
+  outline: 2px solid #4d4e53;
+  outline-offset: 3px;
 }
 
 @media only screen and (max-width: 815px) {
@@ -118,6 +238,7 @@ table {
     position: relative;
     margin-left: 0px;
     margin-top: 270px;
+    max-width: none;
   }
 }
 
